@@ -14,12 +14,25 @@ spec.loader.exec_module(m)
 class CommodityTests(unittest.TestCase):
     def test_molasses_report_uses_completed_month(self):
         published = date(2026, 1, 14)
-        self.assertEqual(m.molasses_observation('平台数据，12月广西糖蜜成交均价为800元/吨', published),
+        self.assertEqual(m.molasses_observation('据泛糖副产品销售平台数据，12月广西糖蜜成交均价为800元/吨', published),
                          ('2025-12-31', 800))
-        self.assertEqual(m.molasses_observation('广西12月糖蜜交易均价为806.6元/吨', published),
+        self.assertEqual(m.molasses_observation('据泛糖副产品销售平台，广西12月糖蜜交易均价为806.6元/吨', published),
                          ('2025-12-31', 806.6))
-        self.assertIsNone(m.molasses_observation('1月广西糖蜜成交均价800元/吨', published))
-        self.assertIsNone(m.molasses_observation('12月广西糖蜜乙醇成交均价800元/吨', published))
+        self.assertEqual(m.molasses_observation(
+            '2025年12月，泛糖科技副产品销售平台交易的广西糖蜜交易价格指数为787.23元/吨', published),
+            ('2025-12-31', 787.23))
+        self.assertIsNone(m.molasses_observation('据泛糖副产品销售平台，1月广西糖蜜成交均价800元/吨', published))
+        self.assertIsNone(m.molasses_observation('据泛糖副产品销售平台，12月广西糖蜜乙醇成交均价800元/吨', published))
+        self.assertIsNone(m.molasses_observation('12月广西糖蜜成交均价800元/吨', published))
+
+    def test_molasses_chart_estimates_are_excluded_from_statistics(self):
+        rows = [['2025-01-31', 700], ['2025-11-30', 861.08], ['2025-12-31', 787.23]]
+        today = date(2026, 1, 14)
+        stats = m.statistics(rows, self.item, today, ['2025-01-31'])
+        self.assertEqual(stats['first_date'], '2025-01-31')
+        self.assertEqual(stats['count'], 3)
+        self.assertEqual(stats['windows']['1']['samples'], 2)
+        self.assertEqual(stats['windows']['1']['min'], 787.23)
 
     def setUp(self):
         self.today = date(2026, 11, 18)

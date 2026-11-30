@@ -92,12 +92,15 @@ def fetch(item):
 
 
 def molasses_observation(text, published):
-    month = r'(?:(20\d{2})年)?(1[0-2]|[1-9])月'
+    month = r'(?:(20\d{2})年)?(?<!\d)(1[0-2]|[1-9])月'
     product = r'广西(?:甘蔗)?糖蜜'
-    price = r'(?:成交|交易)(?:加权)?均价(?:为|达|[:：])?\s*(\d+(?:\.\d+)?)\s*元[/／]吨'
-    for pattern in (month + r'[，,]?\s*' + product, product + month, r'广西' + month + r'(?:甘蔗)?糖蜜'):
-        match = re.search(pattern + price, text)
-        if match:
+    price = r'(?:成交|交易)(?:加权均价|均价|价格指数)(?:为|达|[:：])?\s*(\d+(?:\.\d+)?)\s*元[/／]吨'
+    platform = r'泛糖(?:科技)?副产品销售平台'
+    if not re.search(platform, text):
+        return None
+    preceding = month + r'[，,]?\s*(?:' + platform + r'(?:交易的|的)?\s*)?'
+    for pattern in (preceding + product, product + month, r'广西' + month + r'(?:甘蔗)?糖蜜'):
+        for match in re.finditer(pattern + price, text):
             year, month_number, value = match.groups()
             month_number = int(month_number)
             year = int(year) if year else published.year - (month_number > published.month)
@@ -111,40 +114,42 @@ def molasses_observation(text, published):
 def update_molasses(existing, today):
     from bs4 import BeautifulSoup
 
-    payload = request('https://www.hisugar.com/home/searchCatetoryAndArticle',
-                      params={'keyWord': '泛糖蜜报'}).json()
-    groups = payload.get('data')
-    if payload.get('code') != 0 or not isinstance(groups, list):
-        raise ValueError('Unexpected Hisugar report search response')
     sources = existing.get('sources', {}).copy()
+    approximate = set(existing.get('approximate_dates', []))
     cutoff = today - timedelta(days=180)
     reports = {}
-    for group in groups:
-        for article in group.get('list') or []:
-            if '泛糖蜜报' not in article.get('title', ''):
-                continue
-            article_id = str(article['id'])
-            published = date.fromisoformat(article['publishTime'][:10])
-            if re.fullmatch(r'\d{22}', article_id) and cutoff <= published <= today:
-                reports[article_id] = published
+    for keyword in ('泛糖蜜报', '广西糖蜜', '甘蔗糖蜜'):
+        payload = request('https://www.hisugar.com/home/searchCatetoryAndArticle',
+                          params={'keyWord': keyword}).json()
+        groups = payload.get('data')
+        if payload.get('code') != 0 or not isinstance(groups, list):
+            raise ValueError('Unexpected Hisugar report search response')
+        for group in groups:
+            for article in group.get('list') or []:
+                if not article.get('publishTime') or '乙醇' in (article.get('title') or ''):
+                    continue
+                article_id = str(article['id'])
+                published = date.fromisoformat(article['publishTime'][:10])
+                if re.fullmatch(r'\d{22}', article_id) and cutoff <= published <= today:
+                    reports[article_id] = published
     observations = {row[0]: row for row in existing['rows']}
+    archived_reports = set(sources.values())
     for article_id, published in sorted(reports.items(), key=lambda pair: (pair[1], pair[0])):
         url = HISUGAR_REPORT + article_id
-        if url in sources.values():
+        if url in archived_reports:
             continue
         page = BeautifulSoup(request(url).content.decode('utf-8-sig'), 'html.parser')
         for paragraph in page.find_all('p'):
-            content = paragraph.get_text('', strip=True)
-            if not re.search(r'泛糖(?:科技)?副产品销售平台', content):
-                continue
-            observation = molasses_observation(content, published)
+            observation = molasses_observation(paragraph.get_text('', strip=True), published)
             if observation:
                 day, price = observation
-                if day not in sources or url > sources[day]:
+                if day not in sources or day in approximate or url > sources[day]:
                     observations[day] = [day, price]
                     sources[day] = url
-                break
-    return merge(existing['rows'], list(observations.values()), today), {'sources': sources}
+                    approximate.discard(day)
+    return merge(existing['rows'], list(observations.values()), today), {
+        'sources': sources, 'approximate_dates': sorted(approximate),
+    }
 
 
 def umicore_rows(text):
@@ -258,7 +263,11 @@ def years_before(day, years):
     return day.replace(year=year, day=min(day.day, calendar.monthrange(year, day.month)[1]))
 
 
-def statistics(rows, item, today):
+def statistics(rows, item, today, approximate_dates=()):
+    count = len(rows)
+    first_date = rows[0][0]
+    excluded = set(approximate_dates)
+    rows = [row for row in rows if row[0] not in excluded]
     latest = date.fromisoformat(rows[-1][0])
     current = rows[-1][1]
     stale = (today - latest).days > item['stale_days']
@@ -276,7 +285,7 @@ def statistics(rows, item, today):
         result[str(years)] = {'percentile': rank if complete else None, 'complete': complete,
                               'samples': len(prices), 'from': window[0][0], 'min': lo, 'max': hi,
                               'position': 100 * (current - lo) / (hi - lo) if complete and hi > lo else None}
-    return {'latest_date': rows[-1][0], 'price': current, 'first_date': rows[0][0], 'count': len(rows),
+    return {'latest_date': rows[-1][0], 'price': current, 'first_date': first_date, 'count': count,
             'stale': stale, 'windows': result,
             'attention': not stale and all(x['complete'] and x['percentile'] <= 10 for x in result.values())}
 
@@ -332,7 +341,7 @@ def main():
             if native_migration:
                 existing = {'rows': []}  # Never label old USD/g history as native USD/oz.
         if existing['rows']:
-            summary = {**item, **statistics(existing['rows'], item, today), 'error': error}
+            summary = {**item, **statistics(existing['rows'], item, today, existing.get('approximate_dates', [])), 'error': error}
             if existing.get('fx'):
                 summary['fx'] = existing['fx']
             if error:

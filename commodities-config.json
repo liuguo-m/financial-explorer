@@ -518,10 +518,14 @@
       "symbol": "广西甘蔗糖蜜",
       "unit": "元/吨",
       "source": "hisugar_molasses",
-      "frequency": "公开月度观测",
-      "basis": "泛糖平台广西糖蜜成交均价",
+      "frequency": "公开月度现货",
+      "basis": "泛糖平台广西糖蜜成交价格指数",
       "source_url": "https://www.hisugar.com/home/articleContent?id=2026082808432579749073",
-      "history_note": "以披露月份的月末标记，缺月留空。点按观测点可查看原文。",
+      "history_note": "空心点为原图估读，仅用于看趋势。分位使用明确披露的数值。点按观测点可查看原文。",
+      "market_reference": {
+        "label": "2026年11月16–17日广西多家糖厂的招标底价为800元/吨",
+        "url": "https://molasses.hisugar.com/console/"
+      },
       "stale_days": 75,
       "min_samples_year": 10,
       "max_gap_days": 45,
