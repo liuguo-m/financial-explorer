@@ -16,6 +16,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 TZ = timezone(timedelta(hours=8))
+HISUGAR_REPORT = 'https://www.hisugar.com/home/articleContent?id='
 
 
 def write(path, data):
@@ -88,6 +89,62 @@ def fetch(item):
         raw = request('https://hqb.nxin.com/pigindex/getPigIndexChart.shtml', params={'regionId': '0'}).json()['data']
         return [[datetime.fromtimestamp(x[0] / 1000, TZ).date().isoformat(), float(x[6])] for x in raw]
     raise ValueError('Unknown source')
+
+
+def molasses_observation(text, published):
+    month = r'(?:(20\d{2})年)?(1[0-2]|[1-9])月'
+    product = r'广西(?:甘蔗)?糖蜜'
+    price = r'(?:成交|交易)(?:加权)?均价(?:为|达|[:：])?\s*(\d+(?:\.\d+)?)\s*元[/／]吨'
+    for pattern in (month + r'[，,]?\s*' + product, product + month, r'广西' + month + r'(?:甘蔗)?糖蜜'):
+        match = re.search(pattern + price, text)
+        if match:
+            year, month_number, value = match.groups()
+            month_number = int(month_number)
+            year = int(year) if year else published.year - (month_number > published.month)
+            age = (published.year - year) * 12 + published.month - month_number
+            if age in (1, 2):
+                day = date(year, month_number, calendar.monthrange(year, month_number)[1])
+                return day.isoformat(), float(value)
+    return None
+
+
+def update_molasses(existing, today):
+    from bs4 import BeautifulSoup
+
+    payload = request('https://www.hisugar.com/home/searchCatetoryAndArticle',
+                      params={'keyWord': '泛糖蜜报'}).json()
+    groups = payload.get('data')
+    if payload.get('code') != 0 or not isinstance(groups, list):
+        raise ValueError('Unexpected Hisugar report search response')
+    sources = existing.get('sources', {}).copy()
+    cutoff = today - timedelta(days=180)
+    reports = {}
+    for group in groups:
+        for article in group.get('list') or []:
+            if '泛糖蜜报' not in article.get('title', ''):
+                continue
+            article_id = str(article['id'])
+            published = date.fromisoformat(article['publishTime'][:10])
+            if re.fullmatch(r'\d{22}', article_id) and cutoff <= published <= today:
+                reports[article_id] = published
+    observations = {row[0]: row for row in existing['rows']}
+    for article_id, published in sorted(reports.items(), key=lambda pair: (pair[1], pair[0])):
+        url = HISUGAR_REPORT + article_id
+        if url in sources.values():
+            continue
+        page = BeautifulSoup(request(url).content.decode('utf-8-sig'), 'html.parser')
+        for paragraph in page.find_all('p'):
+            content = paragraph.get_text('', strip=True)
+            if not re.search(r'泛糖(?:科技)?副产品销售平台', content):
+                continue
+            observation = molasses_observation(content, published)
+            if observation:
+                day, price = observation
+                if day not in sources or url > sources[day]:
+                    observations[day] = [day, price]
+                    sources[day] = url
+                break
+    return merge(existing['rows'], list(observations.values()), today), {'sources': sources}
 
 
 def umicore_rows(text):
@@ -257,6 +314,8 @@ def main():
                 rows, last_fx = convert_usd(euro_rows, rates)
                 write(raw_path, {'currency': 'EUR', 'unit': 'EUR/g', 'rows': euro_rows})
                 metadata = {'currency': 'USD', 'fx': last_fx}
+            elif item['source'] == 'hisugar_molasses':
+                rows, metadata = update_molasses(existing, today)
             else:
                 rows = merge([] if native_migration else existing['rows'], fetch(item), today, item.get('allow_nonpositive', False))
                 if native_migration:

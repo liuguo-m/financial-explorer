@@ -511,6 +511,37 @@
         }
       ],
       "related": []
+    },
+    {
+      "id": "molasses",
+      "name": "糖蜜",
+      "symbol": "广西甘蔗糖蜜",
+      "unit": "元/吨",
+      "source": "hisugar_molasses",
+      "frequency": "公开月度观测",
+      "basis": "泛糖平台广西糖蜜成交均价",
+      "source_url": "https://www.hisugar.com/home/articleContent?id=2026082808432579749073",
+      "history_note": "以披露月份的月末标记，缺月留空。点按观测点可查看原文。",
+      "stale_days": 75,
+      "min_samples_year": 10,
+      "max_gap_days": 45,
+      "hints": [],
+      "related": []
+    },
+    {
+      "id": "corn_starch",
+      "name": "玉米淀粉",
+      "symbol": "CS0",
+      "unit": "元/吨",
+      "source": "sina",
+      "frequency": "交易日日线",
+      "basis": "大商所期货主力连续收盘价",
+      "source_url": "https://finance.sina.com.cn/futures/quotes/CS0.shtml",
+      "stale_days": 12,
+      "min_samples_year": 200,
+      "max_gap_days": 20,
+      "hints": [],
+      "related": []
     }
   ]
 }

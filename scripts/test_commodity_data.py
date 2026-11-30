@@ -12,6 +12,15 @@ spec.loader.exec_module(m)
 
 
 class CommodityTests(unittest.TestCase):
+    def test_molasses_report_uses_completed_month(self):
+        published = date(2026, 1, 14)
+        self.assertEqual(m.molasses_observation('平台数据，12月广西糖蜜成交均价为800元/吨', published),
+                         ('2025-12-31', 800))
+        self.assertEqual(m.molasses_observation('广西12月糖蜜交易均价为806.6元/吨', published),
+                         ('2025-12-31', 806.6))
+        self.assertIsNone(m.molasses_observation('1月广西糖蜜成交均价800元/吨', published))
+        self.assertIsNone(m.molasses_observation('12月广西糖蜜乙醇成交均价800元/吨', published))
+
     def setUp(self):
         self.today = date(2026, 11, 18)
         self.item = {'stale_days': 12, 'min_samples_year': 200, 'max_gap_days': 20}
