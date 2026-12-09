@@ -40,9 +40,13 @@ def accepted_note(issue, config, catalog):
 
 
 def accepted_watch(issue, config, catalog):
-    if ('pull_request' in issue or issue.get('user', {}).get('id') != config['owner_id']
-            or config.get('watchlist_label','investment-watchlist') not in [v.get('name') for v in issue.get('labels', [])]
-            or issue.get('state') not in ('open','closed')):
+    if 'pull_request' in issue or issue.get('state') not in ('open','closed'):
+        return None
+    author = (issue.get('user') or {}).get('id')
+    labeled = config.get('watchlist_label','investment-watchlist') in [v.get('name') for v in issue.get('labels', [])]
+    contributor = author in config.get('watchlist_contributors', {}).values()
+    if not ((author == config['owner_id'] and labeled)
+            or (contributor and (labeled or (issue.get('title') or '').startswith('[自选] ')))):
         return None
     body = issue.get('body') or ''
     matches = list(WATCH_MARKER.finditer(body))
@@ -79,11 +83,14 @@ def export(root=ROOT):
     session.headers['Accept'] = 'application/vnd.github+json'
     if os.environ.get('GH_TOKEN'):
         session.headers['Authorization'] = 'Bearer '+os.environ['GH_TOKEN']
-    def collect(label,state,accept):
+    def collect(creator,label,state,accept):
         items,page=[],1
         while True:
+            params = dict(creator=creator,state=state,per_page=100,page=page,sort='created',direction='asc')
+            if label:
+                params['labels'] = label
             response=session.get(f"https://api.github.com/repos/{config['repository']}/issues",
-                params=dict(creator=config['owner_login'],labels=label,state=state,per_page=100,page=page,sort='created',direction='asc'),timeout=60)
+                params=params,timeout=60)
             response.raise_for_status();issues=response.json()
             if not isinstance(issues,list):raise ValueError('Invalid issues response; preserving previous publication')
             for issue in issues:
@@ -92,8 +99,11 @@ def export(root=ROOT):
             if len(issues)<100:break
             page+=1
         return items
-    notes=collect(config['label'],'open',accepted_note)
-    watchlist=canonical_watchlist(collect(config.get('watchlist_label','investment-watchlist'),'all',accepted_watch))
+    notes=collect(config['owner_login'],config['label'],'open',accepted_note)
+    entries=collect(config['owner_login'],config.get('watchlist_label','investment-watchlist'),'all',accepted_watch)
+    for login in config.get('watchlist_contributors', {}):
+        entries.extend(collect(login,None,'all',accepted_watch))
+    watchlist=canonical_watchlist(entries)
     notes.sort(key=lambda n: (n['created_at'], n['number']), reverse=True)
     payload = dict(config=config, notes=notes, watchlist=watchlist, synced_at=datetime.now(timezone.utc).isoformat(timespec='seconds'))
     (root/'data/notes.json').write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
