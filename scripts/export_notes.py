@@ -9,6 +9,8 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = re.compile(r'<!-- financial-note:\s*(\{[^\n]*\})\s*-->')
 WATCH_MARKER = re.compile(r'<!-- financial-watchlist:\s*(\{[^\n]*\})\s*-->')
+WATCH_GROUP_LINE = re.compile(r'^分组[：:][ \t]*([^\r\n]*)', re.MULTILINE)
+WATCH_GROUP_SEPARATOR = re.compile(r'[,，、;；/／|｜]+')
 
 
 def accepted_note(issue, config, catalog):
@@ -53,14 +55,16 @@ def accepted_watch(issue, config, catalog):
     code = target.get('code') if isinstance(target, dict) else None
     if not isinstance(code,str) or code not in {s['code'] for s in catalog['stocks']}:
         return None
-    group = re.search(r'^分组[：:][ \t]*([^\r\n]{1,60})', body, re.MULTILINE)
-    return dict(code=code,number=int(issue['number']),state=issue['state'],group=(group.group(1).strip() or '观察') if group else '观察',
+    group_line = WATCH_GROUP_LINE.search(body)
+    names = WATCH_GROUP_SEPARATOR.split(group_line.group(1)) if group_line else []
+    groups = list(dict.fromkeys(name.strip() for name in names if name.strip())) or ['观察']
+    return dict(code=code,number=int(issue['number']),state=issue['state'],group=groups[0],groups=groups,
                 body=WATCH_MARKER.sub('',body).strip(),created_at=issue['created_at'],updated_at=issue['updated_at'],
                 url=f"https://github.com/{config['repository']}/issues/{int(issue['number'])}")
 
 
 def canonical_watchlist(entries):
-    # One stock, one active membership. Closing the newest record removes the
+    # One record per stock. Closing the newest record removes the
     # stock even if an accidentally duplicated older record is still open.
     by_code = {}
     for entry in sorted(entries,key=lambda n:(n['created_at'],n['number'])):
