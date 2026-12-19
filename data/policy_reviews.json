@@ -1,0 +1,77 @@
+[
+  {
+    "day": "2026-12-09",
+    "topic": "消费内需",
+    "media": "南华早报",
+    "kind": "媒体前瞻",
+    "title": "科技自主或优先于短期刺激，企业支持政策转向可能推迟",
+    "note": "报道讨论政策优先次序，认为更明显的转向可能要到 2027 年党代会之后。属于分析判断，暂无具体实施时间表。",
+    "match": "Tech over stimulus",
+    "url": "https://www.scmp.com/economy/policy/article/3377312/tech-over-stimulus-why-china-may-delay-pro-business-pivot-until-after-2027-party-congress"
+  },
+  {
+    "day": "2026-11-30",
+    "topic": "货币金融",
+    "media": "联合早报",
+    "kind": "消息报道",
+    "title": "多家银行同业活期存款利率或从约 1.4% 降至 1.25%",
+    "note": "涉及金融机构之间的存款定价。应对照银行执行利率，不能据此判断央行已降息或个人储蓄利率已调整。",
+    "match": "同业活期存款利率",
+    "url": "https://www.zaobao.com.sg/news/china/story20261130-10080766"
+  },
+  {
+    "day": "2026-11-11",
+    "media": "彭博社",
+    "kind": "消息报道",
+    "topic": "财政税收",
+    "title": "国债和地方债利息收入会否开征所得税？",
+    "alias": "中国央行据报研究征收国债利息税 或推高国债收益率",
+    "note": "据报道，央行向市场机构了解按 25% 征税可能产生的影响。调研与正式征税有区别，税率和实施时间均待核实。留意财政部、税务总局公告。",
+    "url": "https://www.zaobao.com.sg/news/china/story20261111-9980111",
+    "match": "国债.*(?:利息|收息)|政府债(?:利)?息|征收国债利息"
+  },
+  {
+    "day": "2024-12-24",
+    "media": "路透社",
+    "topic": "财政税收",
+    "title": "2025 年特别国债发行规模或达 3 万亿元",
+    "url": "https://www.zaobao.com.sg/finance/china/story20241224-5644336",
+    "status": "金额不符",
+    "result": "政府工作报告列出超长期特别国债 1.3 万亿元、补充国有大行资本的特别国债 5000 亿元。按这两项合计 1.8 万亿元，低于报道数字。",
+    "confirmed": "2025-03-05",
+    "official": "https://www.samr.gov.cn/jjz/ywdt/art/2025/art_91b2adc44f6a4ecd8b2cdef71b06d819.html"
+  },
+  {
+    "day": "2024-12-17",
+    "media": "路透社",
+    "topic": "财政税收",
+    "title": "2025 年赤字率目标或提高到 4%，增长目标维持 5% 左右",
+    "url": "https://www.zaobao.com.sg/finance/china/story20241217-5608719",
+    "status": "吻合",
+    "result": "政府工作报告将赤字率安排在 4% 左右，经济增长预期目标为 5% 左右。两项均为政策目标。",
+    "confirmed": "2025-03-05",
+    "official": "https://www.samr.gov.cn/jjz/ywdt/art/2025/art_91b2adc44f6a4ecd8b2cdef71b06d819.html"
+  },
+  {
+    "day": "2024-09-20",
+    "media": "彭博社",
+    "topic": "楼市",
+    "title": "北京、上海或取消非本地户籍居民购房限制",
+    "url": "https://www.zaobao.com.sg/news/china/story20240920-4798797",
+    "status": "部分吻合",
+    "result": "仅对照上海。外环外购房的社保或个税要求降至连续满 1 年，仍有限制。",
+    "confirmed": "2024-09-29",
+    "official": "https://www.shanghai.gov.cn/gwk/search/content/e66e5975328e411ca736811e67bee559"
+  },
+  {
+    "day": "2023-10-11",
+    "media": "彭博社",
+    "topic": "财政税收",
+    "title": "中央考虑加发至少 1 万亿元国债，用于水利等基建项目",
+    "url": "https://www.zaobao.com.sg/news/china/story20231011-1441782",
+    "status": "吻合",
+    "result": "全国人大常委会批准增发 1 万亿元国债，支持灾后重建和防灾减灾，包括水利工程。",
+    "confirmed": "2023-10-24",
+    "official": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202310/t20231024_3912926.htm"
+  }
+]

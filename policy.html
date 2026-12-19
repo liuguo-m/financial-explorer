@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国经济政策前瞻 · 财务观察台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#182f44;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#122d47;color:white}header>div,main{max-width:1150px;margin:auto;padding:20px 24px}header>div,.bar,.meta,footer,nav,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.bar{justify-content:space-between}h1{margin:0;font-size:24px}h2{font-size:18px;margin:0 0 8px}h3{font-size:17px;line-height:1.5;margin:6px 0}
+a{color:#08648a;text-decoration:none}a:hover{text-decoration:underline}header a{color:#e0f3ff}small,.meta,.bar,details,.sub{color:#5a6e80;font-size:13px}
+.filters{margin:16px 0;gap:8px}button,select,input{background:white;color:#23445d;border:1px solid #cedbe5;padding:7px 11px;border-radius:6px;font:inherit;max-width:100%}
+button,summary,select{cursor:pointer}button[aria-pressed=true]{background:#154a66;color:white;border-color:#154a66}input{flex:1;min-width:155px}
+.box,article{background:white;border:1px solid #dae4ec;border-radius:10px;padding:16px 18px}article{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-bottom:10px}
+.side{border-right:1px solid #e6edf2;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+time{font-variant-numeric:tabular-nums;color:#516678}.pill{padding:2px 9px;background:#f9f0db;color:#865216;border-radius:5px;font-weight:600;font-size:13px}
+.ok{color:#14735e;background:#def5ea}.bad{color:#a03d31;background:#fff0ec}.tag{color:#0a6182;font-weight:600}
+p{margin:5px 0}footer{margin-top:9px;font-size:13px}details{margin-top:10px}#channels{display:flex;flex-wrap:wrap;gap:6px 14px}
+.result{background:#f4f8fb;padding:8px 12px;border-radius:6px}.warn{color:#a34823}
+@media(max-width:660px){main,header>div{padding:14px}article{display:block;padding:12px}.side{border:0;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:21px}.meta{margin-top:6px}h3{font-size:16px}.filters{gap:5px}input{width:100%}button,select{padding:6px 8px}}
+</style></head>
+<body><header><div><h1>中国经济政策前瞻</h1><nav><a href="./index.html">行业与个股</a><a href="./commodities.html">大宗商品</a><a href="./watchlist.html">自选股</a></nav></div></header>
+<main>
+<div class="box">
+<div class="bar"><strong id="status" role="status">正在读取新闻…</strong><span>每天北京时间 08:35 计划检索</span></div>
+<details><summary>查看检索来源与核验方法</summary>
+<p>检索近 60 天公开标题，按政策主题和前瞻用语筛选。消息报道可能来自匿名人士，媒体前瞻包含分析判断。英文条目附中文主题提示与英文标题。部分链接经 Google 新闻跳转，原站可能要求订阅。</p>
+<p>自动收录可能遗漏或误判。核验记录由人工根据公开文件整理，天数从所列报道日算到政策公布日。精选案例无法推算媒体命中率。超过 60 天的未核实线索转入旧闻。</p>
+<div id="channels"></div></details></div>
+<div class="filters" id="filters"></div>
+<div class="filters"><select id="topic" aria-label="主题"></select><select id="media" aria-label="媒体"></select><input type="search" id="search" placeholder="搜索政策、机构或关键词" aria-label="关键词"><button id="reset">重置</button></div>
+<div id="news"></div>
+</main><script src="./policy.js"></script></body></html>

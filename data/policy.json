@@ -1,0 +1,113 @@
+{
+  "checked": "2026-12-19T23:38+08:00",
+  "last_ok": "2026-12-19T23:38+08:00",
+  "feeds": {
+    "彭博经济": 8,
+    "金融时报中国": 25,
+    "南华早报": 50,
+    "早报中国": 24,
+    "早报财经": 24,
+    "增长目标": 16,
+    "央行预期": 10,
+    "楼市政策": "无可识别条目",
+    "财政预期": 4,
+    "早报检索": 100,
+    "中文财政": 27,
+    "中文货币": 42,
+    "中文内需": 16,
+    "路透社检索": 100,
+    "彭博社检索": 100,
+    "金融时报检索": 100,
+    "南华早报检索": 100,
+    "华尔街日报检索": 100
+  },
+  "items": [
+    {
+      "day": "2026-12-08",
+      "title": "中金料人行明年可能全面降准降息",
+      "topic": "货币金融",
+      "media": "信报",
+      "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNZUI2MXhfZmtPc3hGTTRhM3RsYWp1eWU5U1dCaGNSVFYyU3hXSFE4TmxwdGxfYUlNQjN5bjc2NzBGRFpGUjJMRjQ5MWNtSldKeGViQWdYclU5VGR3T0NPSmtkeVJ0MmEtaVhvRlh3N1NDSk1hTWEwQk5Pek1IbUdxNmZVdnQzWkxJZHU5Zm9SZWxiREwwOXJtUTRjT18wbWpwOFVMTkhtdkx4YnlXVkk5RFkyUnZ0Z1ZfMmRHc0FsTnNJNGV2Z0JDaE5WUUtZU1FtaVNWVVNQbG1LTU5OWGRRWjBzRkVGV3BET1ZCbkI0WXIyOHZ3WmdkWERNS3Uzc0ktQ2Z6eEFjNExScF8wakZSNk1QbU1WazdlVGc?oc=5",
+      "via": true,
+      "note": "",
+      "kind": "媒体前瞻"
+    },
+    {
+      "day": "2026-12-04",
+      "title": "中国2027年经济规划制定在即 科技自主优先级可能高过提振内需",
+      "topic": "消费内需",
+      "media": "雅虎财经",
+      "url": "https://news.google.com/rss/articles/CBMinANBVV95cUxOVFFpUDd4Vk5sTWt2WGZnTkc1U2g0ZjV1ak9maDVmdlU0U0E4OG5TdUx1NzR3aG5QWVdKUnl6MjhfRmNzbmxiV0hvMkZiUm5zYmJhOTlXXzZBRW91X3lqbThPdzZxOC1qNEY4Qm50TkJBUHMyVU1QQy01WmFhMXdTOEtDUWNLdDRtUl81ck9VTGxtV1Nfc3NnUC1iRWdHUzlNbXdBaXZpT0tZdkRMU05iUlZPYlMzSjFmVi1CUDc0M1QxLUlWOXQ0dDJVNW9tZXJDWWdMaVlScEdlLWwyZnFYSV9GR3Z4OHBaR2VTNHB3WXg5TmRQS2NjUlhJSmQ3Uk9femxYQ0IxUVpFa3pCZkpoUVpBUEVxcGdqX21iTzRvTVZBUGtXZzk5LV9yV3pQamF6SFNZVUQwUFhzNTJmdkJMaUllckx0ajJNY3ZCU3BVUnFDNXM1SzJTcmJkTTBncktxWjhXZ3Z1QWd5SnQwaV9Yb2lPaUpraTR3Uk5iMDYyN3VPODlPaDVhNWtEb0NGLWhWeFU2Q0FVWkFQOTkx?oc=5",
+      "via": true,
+      "note": "",
+      "kind": "媒体前瞻"
+    }
+  ],
+  "related": {
+    "https://www.zaobao.com.sg/news/china/story20261130-10080766": [
+      {
+        "day": "2026-11-30",
+        "title": "据报中国部分大型银行将下调同业活期存款利率至1.25厘财经新闻Financial News",
+        "topic": "货币金融",
+        "media": "阿斯达克",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTldVSU9YOEV0SldfcGloQTNKQmdaYUdGX2ZxTlVsVTlubWc5MjB1NGx6M21tTWZRWkd0MThHVW41YmwybkdoTG1MUGxaMEpWSlJyRjd0YTBaVjlQTTdUVkM5YTVPeGM0SzkwZ3VTeWo5Wk5xb1dOSXdEYWRYLTlQOEdETFJPQ2FsZTQ0c21qWEZSUVg5N2c?oc=5",
+        "via": true,
+        "note": "",
+        "kind": "消息报道"
+      }
+    ],
+    "https://www.zaobao.com.sg/news/china/story20261111-9980111": [
+      {
+        "day": "2026-11-10",
+        "title": "中国据悉对政府债利息收入所得税征收展开调研 询问银行持债意愿",
+        "topic": "财政税收",
+        "media": "雅虎财经",
+        "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxPT3BwUTFxcmExMlNXSEhBc3U1STZwTEdmYnJmSGdYcDY1d1BSa2ZwMFByM3I4VktMTndmdm9yMGg0VVpYWmJEMUxJckFod0tvS0VQdnM2SEk1eVFVdjNMbWpYLU1DbHNvOVA4eXBNUElkX0txSlhYcS0zaEJyNnpPYlJCZHZYWTJpYS1naFhNVlh3WGdxbld5M1BHVk1zcmdaVnBmUzlQOHhhSkR5cWtHR3ZYa1RXMVhodGlOMGlwM2Q5NG9JNkRvcjcwa1NoUVNDLXRFeWNNcm9hcTZsRWE0dXdDYzdpUVdGdTUzd2d0Q3NtSW0zTnk0TmFZcU15RWpYUVRlUnNHSzRJY294Y1BsVjJBWDU1R0M1REVST0wzNlNyTlZKRHBTU2VEUWgtRWJHdjU5LTB4ZmxxNjViQUFfMUdIdk4yZHdQTXNUN0d4NXhrc3JiemtDaWhzVW8xSkJpeUl2TV94QlJobWFOX1pCdUE2TVdGYWRWRjV1a2dKam85aUx5Y0Z5TFhyQUJyRHVwRGZHWk4xYmRVOHJRZF9oVjJPbDhDejdIRUhwUUk5UlJTdkdEMU5kNnF3TQ?oc=5",
+        "via": true,
+        "note": "",
+        "kind": "消息报道"
+      },
+      {
+        "day": "2026-11-11",
+        "title": "中国据悉对政府债利息收入所得税征收展开调研 询问银行持债意愿 | 大陆政经 | 两岸",
+        "topic": "财政税收",
+        "media": "联合新闻网",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE05U0NVUTRtNmpNRzNWSzBJT3ZwTmh4VjhlUTh1aGItZHpOc0tWUjlhLU9uV1NSNmpNVmNTYmNHZ0dkRW1vcFdrdFVmNlVQNHpLanJxVVdFVHNxZw?oc=5",
+        "via": true,
+        "note": "",
+        "kind": "消息报道"
+      },
+      {
+        "day": "2026-11-11",
+        "title": "中国国债收息免税恐告终！ 传人行摸底银行或征25%税",
+        "topic": "财政税收",
+        "media": "香港01",
+        "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQNHlWamV2YzhMWW8xUl9BcUhYMmpiZjY1dTlhWkJjazNCTU9COHRvUm83WmtYeHRfNFliTEZvUl9yRWQ3QUlCUXBIWlZNdFdOYUU1MGpZcTFuR2dTVEpOa1VHVzhyUGNXaklld2dZUGIwUmtyX0xPRU45WkxhS21vWmY0V2hxanQzNzZYT0lDRXRMZjR3NHFfWmVEcjZpeEJuZlNJVk9GZDMtclJ1ZXJVdllicnJSc1R1MV8tV2NiZk9RY0I4Si1Pb3E4bkd2SHJrczdlbWxIcTl2MFdLM2lxQWlTWWxjMGVKZEZtSU9xdUdES0tnNUc4eHdtY2l4SnBNcE9mZWJya1llX0lpdkNMQWNfRk9XdkVudVpLOUF3YWU5YXNNVE9DX185VXhBWFh3U2syUFFXSUVFOG9uVlZ0WFIwWDhlNC1Ra3poRTNTdjR6eDNoM0FFNjEtRm54Z085ODd5dFRWRHFOTlZYLTBHdUtLa2NLejQ?oc=5",
+        "via": true,
+        "note": "",
+        "kind": "媒体前瞻"
+      },
+      {
+        "day": "2026-11-11",
+        "title": "据报人行对征收国债利息收入所得税展开调研询问内银持债意愿- 财经新闻Financial News",
+        "topic": "财政税收",
+        "media": "阿斯达克",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBHUHpleGRwdXBOSEI2d3FhR0JPdS1WbVdBeExVLUhCX2pSS3VDelBxZ3BKT3hvT1NnVWtUQ2tJUGhQVE1yVUxQV0h6MDluNzc4emZxcEQxcmRXRVdONERDZ0RtbVctbjg0em1qQXd3?oc=5",
+        "via": true,
+        "note": "",
+        "kind": "消息报道"
+      },
+      {
+        "day": "2026-11-11",
+        "title": "中国据报展开政府债息收入征税调研 询问银行持债意愿",
+        "topic": "财政税收",
+        "media": "信报",
+        "url": "https://news.google.com/rss/articles/CBMihwNBVV95cUxQNEE5eUFzX3VDSU40ek1pellYWUN1dExPYTl4bDJadURQejFzMUhxeGZKNFVRVEhLZG9abGlibTVVZkpHRDBVa2wyUk5jeEgyYkhtc0pQc0gwX3lrRUswejVmLVU0MmE3TW1zSURiVjRrQ29uNmRkWmNnYmVlcllYUXhWcXRhdEdmQk1GbktQQ2Jmd184amlMUE9QN0VUbmhsRjhjUWoxUHlIVDB5WlQ4VGZydVlyeFlBV3VzRGNYREl3dVdJWk56dURKcUs0NGFqX2ZyUjd0Q0MyVl9jWmU1cDlubjVhalFVeGJhbWVzVXRWTlNxNm9BLURpbHl1RVdkLWU0OExGWkdaUGlqUVVYR05hQnRycjd2Tms2RWZyaGVvTzY0aVE0NjMzN2d0YTlCa3NBRXZvUHRPbHJleTJ4NHFIYm9UN0JFTnlxN1RqSl9feUg4UHV6RXZBT1g5RU9NS0tKd1poMnlrazVJUnlfaUk2QzJWUzZTR3pzeFI3YWJva0VvTU53?oc=5",
+        "via": true,
+        "note": "",
+        "kind": "消息报道"
+      }
+    ],
+    "https://www.scmp.com/economy/policy/article/3377312/tech-over-stimulus-why-china-may-delay-pro-business-pivot-until-after-2027-party-congress": []
+  }
+}
