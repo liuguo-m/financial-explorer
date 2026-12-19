@@ -233,6 +233,50 @@
       }
     },
     {
+      "id": "hog_crossbred_nbs",
+      "name": "生猪（外三元·旬价）",
+      "symbol": "全国外三元",
+      "unit": "元/公斤",
+      "source": "nbs_tenday",
+      "frequency": "旬度",
+      "basis": "国家统计局·全国流通领域生猪（外三元）",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/",
+      "history_note": "统计局原表为元/千克，与养猪网日价分开计算。按旬末标记，节假日停发不补值。点按曲线可查原表。",
+      "stale_days": 32,
+      "min_samples_year": 32,
+      "max_gap_days": 22,
+      "hints": [
+        {
+          "direction": "上涨",
+          "target": "生猪养殖企业",
+          "note": "销售价格上升可能改善利润，需结合饲料成本、出栏量与疫病。"
+        },
+        {
+          "direction": "下跌",
+          "target": "屠宰及肉制品企业",
+          "note": "采购成本可能下降，但猪肉销售价格也会变化，重点看加工价差。"
+        }
+      ],
+      "related": [
+        {
+          "code": "002714",
+          "name": "牧原股份",
+          "direction": "上涨关联观察",
+          "note": "生猪养殖与屠宰业务，需结合出栏量、养殖成本和经营现金流。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042525.PDF",
+          "reviewed": "2026-11-18"
+        },
+        {
+          "code": "000895",
+          "name": "双汇发展",
+          "direction": "下跌关联观察",
+          "note": "肉制品与屠宰业务，采购成本和销售价格同时变化，重点观察加工价差。",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12014906&stockid=000895",
+          "reviewed": "2026-11-18"
+        }
+      ]
+    },
+    {
       "id": "crude_oil",
       "name": "原油（WTI）",
       "symbol": "CL",
@@ -332,6 +376,66 @@
       "stale_days": 12,
       "min_samples_year": 200,
       "max_gap_days": 20,
+      "hints": [
+        {
+          "direction": "上涨",
+          "target": "动力煤采掘企业",
+          "note": "关注市场煤销量、长协比例、生产成本和煤种。"
+        },
+        {
+          "direction": "下跌",
+          "target": "火电企业",
+          "note": "燃料成本可能下降，同时需观察电价、利用小时和长协采购成本。"
+        }
+      ],
+      "related": [
+        {
+          "code": "601088",
+          "name": "中国神华",
+          "direction": "上涨关联观察",
+          "note": "煤炭、运输、发电一体化，关注煤价、长协和发电成本对冲。",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12048559&stockid=601088",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "601225",
+          "name": "陕西煤业",
+          "direction": "上涨关联观察",
+          "note": "动力煤生产与销售，关注实际销售均价、产量和长协比例。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225178190.PDF",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "601898",
+          "name": "中煤能源",
+          "direction": "上涨关联观察",
+          "note": "煤炭、煤化工等业务，关注自产煤售价及下游成本。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047662.PDF",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "600188",
+          "name": "兖矿能源",
+          "direction": "上涨关联观察",
+          "note": "国内外煤炭产品包括动力煤、喷吹煤及焦煤，关注澳洲业务和煤种结构。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048701.PDF",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "thermal_coal_nbs",
+      "name": "动力煤（山西优混5500）",
+      "symbol": "山西优混 Q5500",
+      "unit": "元/吨",
+      "source": "nbs_tenday",
+      "frequency": "旬度",
+      "basis": "国家统计局·全国流通领域山西优混（5500大卡）",
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/",
+      "history_note": "全国流通市场价，覆盖秦皇岛报价缺档期，不能作为秦皇岛港平仓价。按旬末标记，节假日停发不补值。点按曲线可查原表。",
+      "stale_days": 32,
+      "min_samples_year": 32,
+      "max_gap_days": 22,
       "hints": [
         {
           "direction": "上涨",

@@ -41,6 +41,7 @@ jobs:
       - name: Update commodities and preserve daily history
         if: github.event_name != 'issues'
         run: |
+          pip install playwright
           python scripts/test_commodity_data.py
           python scripts/commodity_data.py
           git config user.name 'github-actions[bot]'

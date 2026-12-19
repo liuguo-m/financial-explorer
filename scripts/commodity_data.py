@@ -44,6 +44,82 @@ def request(url, **kwargs):
             time.sleep(3 * (attempt + 1))
 
 
+NBS_URL = 'https://www.stats.gov.cn/sj/zxfb/'
+NBS_PRODUCTS = {
+    ('生猪（外三元）', '千克'): 'hog_crossbred_nbs',
+    ('山西优混（5500大卡）', '吨'): 'thermal_coal_nbs',
+}
+
+
+def nbs_day(title):
+    if '流通领域重要生产资料' not in title:
+        return None
+    match = re.search(r'(20\d\d)年(\d+)月(上旬|中旬|下旬|21|11|1)', title)
+    if not match:
+        return None
+    year, month = map(int, match.groups()[:2])
+    period = match[3]
+    day = 10 if period in ('上旬', '1') else 20 if period in ('中旬', '11') else calendar.monthrange(year, month)[1]
+    return date(year, month, day).isoformat()
+
+
+def nbs_prices(html):
+    from bs4 import BeautifulSoup
+    prices = {}
+    for row in BeautifulSoup(html, 'html.parser').select('tr'):
+        cells = [''.join(c.stripped_strings).replace(' ', '') for c in row.find_all('td')]
+        key = NBS_PRODUCTS.get(tuple(cells[:2]))
+        if key and len(cells) >= 3 and re.fullmatch(r'\d+(?:\.\d+)?', cells[2]):
+            price = float(cells[2])
+            if key in prices and prices[key] != price:
+                raise ValueError('Conflicting NBS table values')
+            prices[key] = price
+    return prices
+
+
+def nbs_reports(today, read):
+    from bs4 import BeautifulSoup
+    links = {}
+    for page in ('index.html', 'index_1.html'):
+        soup = BeautifulSoup(read(NBS_URL + page, 'a[href*="t20"]'), 'html.parser')
+        for a in soup.select('a[href]'):
+            day = nbs_day(a.get_text(strip=True))
+            url = urljoin(NBS_URL, a['href'])
+            if day and day <= today.isoformat() and url.startswith(NBS_URL):
+                links[day] = url
+        if len(links) >= 2:
+            break
+    if not links:
+        raise ValueError('No NBS releases available')
+    data = {}
+    for day in sorted(links, reverse=True)[:3]:
+        time.sleep(1)
+        prices = nbs_prices(read(links[day], 'table tr td'))
+        if not prices:
+            raise ValueError('Missing NBS price table ' + day)
+        data[day] = (prices, links[day])
+    return data
+
+
+@lru_cache(maxsize=1)
+def nbs_recent(today):
+    try:
+        return nbs_reports(today, lambda url, selector: request(url).content.decode('utf-8'))
+    except (ValueError, requests.RequestException):
+        # Some official releases need JavaScript to render the public table.
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            page = browser.new_page()
+
+            def read(url, selector):
+                page.goto(url, wait_until='domcontentloaded', timeout=20000)
+                page.wait_for_selector(selector, state='attached', timeout=12000)
+                return page.content()
+
+            return nbs_reports(today, read)
+
+
 def fetch(item):
     if item['source'] == 'cctd_q5500':
         raw = request('https://www.cctd.com.cn/Echarts/data/HBHCKJ.php').json()
@@ -400,6 +476,11 @@ def main():
                 rows, last_fx = convert_usd(euro_rows, rates)
                 write(raw_path, {'currency': 'EUR', 'unit': 'EUR/g', 'rows': euro_rows})
                 metadata = {'currency': 'USD', 'fx': last_fx}
+            elif item['source'] == 'nbs_tenday':
+                reports = nbs_recent(today)
+                incoming = [[day, values[item['id']]] for day, (values, _) in reports.items() if item['id'] in values]
+                rows = merge(existing['rows'], incoming, today)
+                metadata['sources'] = {**existing.get('sources', {}), **{d: reports[d][1] for d, _ in incoming}}
             elif item['source'] == 'hisugar_molasses':
                 rows, metadata = update_molasses(existing, today)
             else:

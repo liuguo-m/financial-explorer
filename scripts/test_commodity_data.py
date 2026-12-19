@@ -12,6 +12,19 @@ spec.loader.exec_module(m)
 
 
 class CommodityTests(unittest.TestCase):
+    def test_nbs_reports(self):
+        self.assertEqual(m.nbs_day('流通领域重要生产资料市场价格变动情况（2017年1月11-20日）'), '2017-01-20')
+        self.assertEqual(m.nbs_day('2024年2月下旬流通领域重要生产资料市场价格变动情况'), '2024-02-29')
+        def read(url, selector):
+            if url.endswith('html') and 'index' in url:
+                return '<a href="./202612/t20261214_1966062.html">2026年12月上旬流通领域重要生产资料市场价格变动情况</a>'
+            return ('<table><tr><td>生猪（外三元）</td><td>千克</td><td>9.7</td><td>-0.3</td></tr>'
+                    '<tr><td>山西优混（<span>5500</span>大卡）</td><td>吨</td><td>1017.6</td></tr>'
+                    '<tr><td>生猪（外三元）</td><td>吨</td><td>9700</td></tr></table>')
+        with patch.object(m.time, 'sleep'):
+            result = m.nbs_reports(date(2026, 12, 14), read)
+        self.assertEqual(result['2026-12-10'][0], {'hog_crossbred_nbs': 9.7, 'thermal_coal_nbs': 1017.6})
+
     def test_australian_coal_grades_use_distinct_public_quotes(self):
         from unittest.mock import Mock
         html = ('<dd><span class="kx-date">2026-12-17</span><p class="kx-p">'

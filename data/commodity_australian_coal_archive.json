@@ -1,0 +1,117 @@
+{
+  "id": "australian_coal_archive",
+  "source": "anglo_american_reports",
+  "fields": [
+    "date",
+    "price"
+  ],
+  "rows": [
+    [
+      "2016-06-30",
+      92
+    ],
+    [
+      "2016-12-31",
+      230
+    ],
+    [
+      "2017-06-30",
+      149
+    ],
+    [
+      "2017-12-31",
+      262
+    ],
+    [
+      "2018-06-30",
+      199
+    ],
+    [
+      "2018-12-31",
+      220
+    ],
+    [
+      "2019-06-30",
+      194
+    ],
+    [
+      "2019-12-31",
+      140
+    ],
+    [
+      "2020-06-30",
+      116
+    ],
+    [
+      "2020-12-31",
+      103
+    ],
+    [
+      "2021-06-30",
+      194
+    ],
+    [
+      "2021-12-31",
+      357
+    ],
+    [
+      "2022-06-30",
+      302
+    ],
+    [
+      "2022-12-31",
+      295
+    ],
+    [
+      "2023-06-30",
+      233
+    ],
+    [
+      "2023-12-31",
+      324
+    ],
+    [
+      "2024-06-30",
+      234
+    ],
+    [
+      "2024-12-31",
+      197
+    ],
+    [
+      "2025-06-30",
+      174
+    ],
+    [
+      "2025-12-31",
+      218
+    ],
+    [
+      "2026-06-30",
+      244
+    ]
+  ],
+  "sources": {
+    "2016-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/media/press-release/releases/2017pr/interim-results-2017-pr.pdf#page=56",
+    "2016-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/media/press-release/releases/2017pr/interim-results-2017-pr.pdf#page=56",
+    "2017-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/media/press-release/releases/2017pr/interim-results-2017-pr.pdf#page=56",
+    "2017-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/media/press-release/releases/2018pr/interim-results-2018-press-release.pdf#page=69",
+    "2018-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/media/press-release/releases/2018pr/interim-results-2018-press-release.pdf#page=69",
+    "2018-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/media/press-release/releases/2019pr/interim-results-2019-press-release.pdf#page=66",
+    "2019-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/media/press-release/releases/2019pr/interim-results-2019-press-release.pdf#page=66",
+    "2019-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/investors/issuer-documents/anglo-american-half-year-financial-report-2020.pdf#page=72",
+    "2020-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/investors/issuer-documents/anglo-american-half-year-financial-report-2020.pdf#page=72",
+    "2020-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v5/PLC/media/press-release/releases/2021pr/interim-results-2021-press-release.pdf#page=83",
+    "2021-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v5/PLC/media/press-release/releases/2021pr/interim-results-2021-press-release.pdf#page=83",
+    "2021-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/investors/issuer-documents/anglo-american-half-year-financial-report-2022.pdf#page=92",
+    "2022-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group/PLC/investors/issuer-documents/anglo-american-half-year-financial-report-2022.pdf#page=92",
+    "2022-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v9/PLC/media/press-release/releases/2023pr/aa-interim-results-2023.pdf#page=83",
+    "2023-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v9/PLC/media/press-release/releases/2023pr/aa-interim-results-2023.pdf#page=83",
+    "2023-12-31": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v5/PLC/media/press-release/releases/2024pr/aa-interim-results-2024.pdf#page=91",
+    "2024-06-30": "https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v5/PLC/media/press-release/releases/2024pr/aa-interim-results-2024.pdf#page=91",
+    "2024-12-31": "https://www.sec.gov/Archives/edgar/data/886986/000110465925109325/tm2527845d10_ex99-1.htm",
+    "2025-06-30": "https://www.sec.gov/Archives/edgar/data/886986/000110465925109325/tm2527845d10_ex99-1.htm",
+    "2025-12-31": "https://financialfilings.com/filings/anglo-american-plc/interim-quarterly-report/2026/69183936/",
+    "2026-06-30": "https://financialfilings.com/filings/anglo-american-plc/interim-quarterly-report/2026/69183936/"
+  }
+}
