@@ -3,8 +3,8 @@ on:
   schedule:
     # UTC 10:00 = Asia/Shanghai 18:00, Monday-Friday.
     - cron: '0 10 * * 1-5'
-    # Daily policy scan at 08:35 Beijing time, including weekends.
-    - cron: '35 0 * * *'
+    # Daily policy scan at 07:00 and 19:00 Beijing time, including weekends.
+    - cron: '0 11,23 * * *'
   workflow_dispatch:
   issues:
     types: [opened, edited, closed, reopened, deleted, labeled, unlabeled, transferred]
@@ -41,7 +41,7 @@ jobs:
           pip install requests beautifulsoup4
           python scripts/market_data.py restore
       - name: Scan international economic policy headlines
-        if: github.event.schedule == '35 0 * * *' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        if: github.event.schedule == '0 11,23 * * *' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         timeout-minutes: 4
         run: |
           pip install opencc-python-reimplemented==0.1.7
@@ -55,7 +55,7 @@ jobs:
             git push
           fi
       - name: Update commodities and preserve daily history
-        if: github.event_name != 'issues' && github.event.schedule != '35 0 * * *'
+        if: github.event_name != 'issues' && github.event.schedule != '0 11,23 * * *'
         run: |
           pip install playwright
           python scripts/test_commodity_data.py
@@ -68,7 +68,7 @@ jobs:
             git push
           fi
       - name: Update public steel fundamentals
-        if: github.event_name != 'issues' && github.event.schedule != '35 0 * * *'
+        if: github.event_name != 'issues' && github.event.schedule != '0 11,23 * * *'
         timeout-minutes: 4
         run: |
           python scripts/steel_indicators.py
@@ -78,7 +78,7 @@ jobs:
             git push
           fi
       - name: Update and archive official Shenwan daily indices
-        if: github.event_name != 'issues' && github.event.schedule != '35 0 * * *'
+        if: github.event_name != 'issues' && github.event.schedule != '0 11,23 * * *'
         timeout-minutes: 5
         run: |
           python scripts/shenwan_data.py
@@ -88,11 +88,11 @@ jobs:
             git push
           fi
       - name: Update quarter-end and latest market data
-        if: (github.event_name == 'schedule' && github.event.schedule != '35 0 * * *') || github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'schedule' && github.event.schedule != '0 11,23 * * *') || github.event_name == 'workflow_dispatch'
         run: |
           python scripts/market_data.py
       - name: Save only new quarter-end checkpoints
-        if: (github.event_name == 'schedule' && github.event.schedule != '35 0 * * *') || github.event_name == 'workflow_dispatch'
+        if: (github.event_name == 'schedule' && github.event.schedule != '0 11,23 * * *') || github.event_name == 'workflow_dispatch'
         run: |
           python scripts/market_data.py checkpoint
           git config user.name 'github-actions[bot]'
