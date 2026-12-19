@@ -36,11 +36,11 @@ async function select(id){
  el('chart').textContent='加载历史…';el('chartReadout').textContent='移动或点按曲线查看价格。';
  try{if(!commodityState.cache.has(id))commodityState.cache.set(id,await readJSON(`./data/commodity_${id}.json`));if(ticket===commodityState.request)draw(x);}catch(e){if(ticket===commodityState.request)el('chart').textContent=e.message;}
 }
-const coalArchive={id:'australian_coal_archive',name:'澳洲硬焦煤期末现货',unit:'美元/吨',max_gap_days:190};
+const coalArchive={id:'australian_coal_reports',name:'澳洲硬焦煤期末现货',unit:'美元/吨',max_gap_days:190};
 async function loadCoalHistory(ticket){
  try{
   const id=coalArchive.id;
-  if(!commodityState.cache.has(id))commodityState.cache.set(id,await readJSON('./data/commodity_australian_coal_archive.json'));
+  if(!commodityState.cache.has(id))commodityState.cache.set(id,await readJSON('./data/commodity_australian_coal_reports.json'));
   if(ticket===commodityState.request)draw(coalArchive,true);
  }catch(e){if(ticket===commodityState.request)el('coalChart').textContent=e.message;}
 }

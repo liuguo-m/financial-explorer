@@ -182,9 +182,10 @@ def parse_australian_coal_quote(text, symbol):
     if '澳大利亚远期炼焦煤市场' not in text:
         return None
     pattern = re.compile(r'(?<![A-Za-z])' + re.escape(symbol)
-                         + r'[（(][^；;。]*?报价(?:约)?在\s*FOB\s*(\d+(?:\.\d+)?)\s*(?:美金|美元)/吨')
+                         + r'[（(][^；;。]*?报价(?:约)?在\s*'
+                         + r'(?:FOB\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*FOB)\s*(?:美金|美元)/吨')
     match = pattern.search(text)
-    return float(match.group(1)) if match else None
+    return float(match[1] or match[2]) if match else None
 
 
 def australian_coal_quotes(symbol):

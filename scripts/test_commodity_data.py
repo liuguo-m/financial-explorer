@@ -26,6 +26,10 @@ class CommodityTests(unittest.TestCase):
         self.assertEqual(result['2026-12-10'][0], {'hog_crossbred_nbs': 9.7, 'thermal_coal_nbs': 1017.6})
 
     def test_australian_coal_grades_use_distinct_public_quotes(self):
+        early = '澳大利亚远期炼焦煤市场。PLV（优质低挥发焦煤）报价在228FOB美金/吨;HCC（硬焦煤）报价在190FOB美金/吨。'
+        self.assertEqual(m.parse_australian_coal_quote(early, 'PLV'), 228)
+        self.assertEqual(m.parse_australian_coal_quote(early, 'HCC'), 190)
+        self.assertIsNone(m.parse_australian_coal_quote(early.replace('FOB', 'CFR'), 'PLV'))
         from unittest.mock import Mock
         html = ('<dd><span class="kx-date">2026-12-17</span><p class="kx-p">'
                 '澳大利亚远期炼焦煤市场暂稳运行。现PLV（优质低挥发焦煤）'

@@ -1,4 +1,7 @@
-{"id":"australian_coal_plv","source":"mysteel_aus_coal","fields":["date","price"],"rows":[["2026-07-27",223.0],
+{"id":"australian_coal_plv","source":"mysteel_aus_coal","fields":["date","price"],"rows":[["2026-07-20",228.0],
+["2026-07-21",227.0],
+["2026-07-22",225.0],
+["2026-07-27",223.0],
 ["2026-07-28",222.0],
 ["2026-07-29",222.0],
 ["2026-07-30",222.0],

@@ -1,4 +1,7 @@
-{"id":"australian_coal_hcc","source":"mysteel_aus_coal","fields":["date","price"],"rows":[["2026-07-27",188.0],
+{"id":"australian_coal_hcc","source":"mysteel_aus_coal","fields":["date","price"],"rows":[["2026-07-20",190.0],
+["2026-07-21",190.0],
+["2026-07-22",189.0],
+["2026-07-27",188.0],
 ["2026-07-28",187.0],
 ["2026-07-29",187.0],
 ["2026-07-30",187.0],
