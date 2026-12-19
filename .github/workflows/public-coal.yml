@@ -10,7 +10,7 @@ jobs:
     steps:
       - run: |
           for type in historical forecast; do
-            curl --max-time 55 --retry 1 -fLsS "https://www.industry.gov.au/sites/default/files/2026-10/resources-and-energy-quarterly-september-2026-$type-data.xlsx" -o "$type.xlsx" || continue
+            curl --http1.1 -A "Mozilla/5.0" --max-time 55 --retry 1 -fLsS "https://www.industry.gov.au/sites/default/files/2026-10/resources-and-energy-quarterly-september-2026-$type-data.xlsx" -o "$type.xlsx" || continue
             unzip -tq "$type.xlsx"
           done
       - uses: actions/upload-artifact@v4
@@ -18,3 +18,4 @@ jobs:
           name: public-resources
           path: '*.xlsx'
           retention-days: 1
+
