@@ -12,6 +12,16 @@ spec.loader.exec_module(m)
 
 
 class CommodityTests(unittest.TestCase):
+    def test_australian_coal_grades_use_distinct_public_quotes(self):
+        from unittest.mock import Mock
+        html = ('<dd><span class="kx-date">2026-12-17</span><p class="kx-p">'
+                '澳大利亚远期炼焦煤市场暂稳运行。现PLV（优质低挥发焦煤）'
+                'A10.6报价约在FOB253.0美金/吨；HCC（硬焦煤）报价约在FOB224美金/吨。'
+                '</p></dd>')
+        with patch.object(m, 'australian_coal_search', return_value=[]), patch.object(m, 'request', return_value=Mock(content=html.encode('utf-8'))):
+            self.assertEqual(m.australian_coal_quotes('PLV'), [['2026-12-17', 253]])
+            self.assertEqual(m.australian_coal_quotes('HCC'), [['2026-12-17', 224]])
+
     def test_molasses_report_uses_completed_month(self):
         published = date(2026, 1, 14)
         self.assertEqual(m.molasses_observation('据泛糖副产品销售平台数据，12月广西糖蜜成交均价为800元/吨', published),

@@ -143,11 +143,11 @@
     {
       "id": "hog",
       "name": "生猪",
-      "symbol": "全国成交均价",
+      "symbol": "全国商品猪周成交均价",
       "unit": "元/公斤",
       "source": "nxin",
       "frequency": "周频",
-      "basis": "全国商品猪现货周成交均价",
+      "basis": "国家生猪市场（行情宝）全国商品猪周成交均价",
       "source_url": "https://hqb.nxin.com/pigindex/index.shtml",
       "stale_days": 28,
       "min_samples_year": 40,
@@ -181,7 +181,56 @@
           "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12014906&stockid=000895",
           "reviewed": "2026-11-18"
         }
-      ]
+      ],
+      "history_note": "取市场交易成交均价（元/公斤），指数发布同时还提供点位、预售均价和成交均重。"
+    },
+    {
+      "id": "hog_crossbred",
+      "name": "生猪（外三元）",
+      "symbol": "全国外三元",
+      "unit": "元/公斤",
+      "source": "zhuwang_hog",
+      "frequency": "日度",
+      "basis": "中国养猪网玄田数据·全国外三元现货价格",
+      "source_url": "https://zhujia.zhuwang.com.cn/",
+      "history_note": "公开接口目前返回近一年全国日价，按日期保存并累积。",
+      "stale_days": 12,
+      "min_samples_year": 300,
+      "max_gap_days": 15,
+      "hints": [
+        {
+          "direction": "上涨",
+          "target": "生猪养殖企业",
+          "note": "销售价格上升可能改善利润，需结合饲料成本、出栏量与疫病。"
+        },
+        {
+          "direction": "下跌",
+          "target": "屠宰及肉制品企业",
+          "note": "采购成本可能下降，但猪肉销售价格也会变化，重点看加工价差。"
+        }
+      ],
+      "related": [
+        {
+          "code": "002714",
+          "name": "牧原股份",
+          "direction": "上涨关联观察",
+          "note": "生猪养殖与屠宰业务，需结合出栏量、养殖成本和经营现金流。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042525.PDF",
+          "reviewed": "2026-11-18"
+        },
+        {
+          "code": "000895",
+          "name": "双汇发展",
+          "direction": "下跌关联观察",
+          "note": "肉制品与屠宰业务，采购成本和销售价格同时变化，重点观察加工价差。",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12014906&stockid=000895",
+          "reviewed": "2026-11-18"
+        }
+      ],
+      "market_reference": {
+        "label": "农业农村部信息中心、上海钢联全国外三元生猪价格指数说明",
+        "url": "https://www.agri.cn/sj/jgzs/qgwsyz/"
+      }
     },
     {
       "id": "crude_oil",
@@ -226,7 +275,7 @@
       "unit": "元/吨",
       "source": "sina",
       "frequency": "交易日日线",
-      "basis": "焦煤期货主力连续收盘价",
+      "basis": "大商所焦煤期货主力连续收盘价",
       "source_url": "https://finance.sina.com.cn/futures/quotes/JM0.shtml",
       "stale_days": 12,
       "min_samples_year": 200,
@@ -251,6 +300,194 @@
           "note": "以炼焦煤业务为主，长协价格、煤种结构和其他业务会影响实际收益。",
           "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-13/64e74f2a-c158-484f-bd6d-314682a0e628.PDF",
           "reviewed": "2026-11-18"
+        },
+        {
+          "code": "000937",
+          "name": "冀中能源",
+          "direction": "上涨关联观察",
+          "note": "煤炭采掘、炼焦煤及动力煤；关注自产煤实际售价和产量。",
+          "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-29/e44b0814-6036-40c4-a477-98173145ea75.PDF",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "601699",
+          "name": "潞安环能",
+          "direction": "上涨关联观察",
+          "note": "主要开采瘦煤、贫瘦煤、贫煤，涉及高炉喷吹煤，关注煤种价差。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197396.PDF",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "thermal_coal_q5500",
+      "name": "动力煤（秦皇岛5500）",
+      "symbol": "CCTD Q5500K",
+      "unit": "元/吨",
+      "source": "cctd_q5500",
+      "frequency": "交易日日度",
+      "basis": "CCTD秦皇岛动力煤现货交易价格（日）·环渤海现货参考价 Q5500K",
+      "source_url": "https://www.cctd.com.cn/Echarts/HBHCKJ.html",
+      "history_note": "按CCTD环渤海发布口径，秦皇岛及周边港口现货平仓价。2021及2022–2023年有缺档，曲线保留缺口。",
+      "stale_days": 12,
+      "min_samples_year": 200,
+      "max_gap_days": 20,
+      "hints": [
+        {
+          "direction": "上涨",
+          "target": "动力煤采掘企业",
+          "note": "关注市场煤销量、长协比例、生产成本和煤种。"
+        },
+        {
+          "direction": "下跌",
+          "target": "火电企业",
+          "note": "燃料成本可能下降，同时需观察电价、利用小时和长协采购成本。"
+        }
+      ],
+      "related": [
+        {
+          "code": "601088",
+          "name": "中国神华",
+          "direction": "上涨关联观察",
+          "note": "煤炭、运输、发电一体化，关注煤价、长协和发电成本对冲。",
+          "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12048559&stockid=601088",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "601225",
+          "name": "陕西煤业",
+          "direction": "上涨关联观察",
+          "note": "动力煤生产与销售，关注实际销售均价、产量和长协比例。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225178190.PDF",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "601898",
+          "name": "中煤能源",
+          "direction": "上涨关联观察",
+          "note": "煤炭、煤化工等业务，关注自产煤售价及下游成本。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047662.PDF",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "600188",
+          "name": "兖矿能源",
+          "direction": "上涨关联观察",
+          "note": "国内外煤炭产品包括动力煤、喷吹煤及焦煤，关注澳洲业务和煤种结构。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048701.PDF",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "australian_coal_plv",
+      "name": "澳洲焦煤（PLV）",
+      "symbol": "PLV",
+      "unit": "美元/吨",
+      "source": "mysteel_aus_coal",
+      "frequency": "公开工作日报价",
+      "basis": "Mysteel澳大利亚优质低挥发焦煤 FOB市场公开报价",
+      "source_url": "https://list1.m.mysteel.com/zhishi/lianjiaomeiyuanqi.html",
+      "history_note": "公开市场快讯报价，按日期累积。正式Platts指数历史需另行获取。",
+      "market_reference": {
+        "label": "Platts PLV基准说明",
+        "url": "https://www.spglobal.com/energy/zh/pricing-benchmarks/assessments/metals/premium-low-vol-coking-coal-price-explained"
+      },
+      "stale_days": 12,
+      "min_samples_year": 200,
+      "max_gap_days": 20,
+      "hints": [
+        {
+          "direction": "上涨",
+          "target": "炼焦煤开采企业",
+          "note": "自产焦煤售价可能提高，利润仍受长协比例、开采成本和产量影响。"
+        },
+        {
+          "direction": "下跌",
+          "target": "焦化与钢铁企业",
+          "note": "炼焦煤采购成本可能降低，需同时看焦炭及钢材售价与库存。焦煤不代表电厂使用的动力煤。"
+        }
+      ],
+      "related": [
+        {
+          "code": "000983",
+          "name": "山西焦煤",
+          "direction": "上涨关联观察",
+          "note": "以炼焦煤业务为主，长协价格、煤种结构和其他业务会影响实际收益。",
+          "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-13/64e74f2a-c158-484f-bd6d-314682a0e628.PDF",
+          "reviewed": "2026-11-18"
+        },
+        {
+          "code": "000937",
+          "name": "冀中能源",
+          "direction": "上涨关联观察",
+          "note": "煤炭采掘、炼焦煤及动力煤；关注自产煤实际售价和产量。",
+          "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-29/e44b0814-6036-40c4-a477-98173145ea75.PDF",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "601699",
+          "name": "潞安环能",
+          "direction": "上涨关联观察",
+          "note": "主要开采瘦煤、贫瘦煤、贫煤，涉及高炉喷吹煤，关注煤种价差。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197396.PDF",
+          "reviewed": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "australian_coal_hcc",
+      "name": "澳洲焦煤（HCC）",
+      "symbol": "HCC",
+      "unit": "美元/吨",
+      "source": "mysteel_aus_coal",
+      "frequency": "公开工作日报价",
+      "basis": "Mysteel澳大利亚硬焦煤 FOB市场公开报价",
+      "source_url": "https://list1.m.mysteel.com/zhishi/lianjiaomeiyuanqi.html",
+      "history_note": "公开市场快讯报价，按日期累积。正式Platts指数历史需另行获取。",
+      "market_reference": {
+        "label": "Platts PLV基准说明",
+        "url": "https://www.spglobal.com/energy/zh/pricing-benchmarks/assessments/metals/premium-low-vol-coking-coal-price-explained"
+      },
+      "stale_days": 12,
+      "min_samples_year": 200,
+      "max_gap_days": 20,
+      "hints": [
+        {
+          "direction": "上涨",
+          "target": "炼焦煤开采企业",
+          "note": "自产焦煤售价可能提高，利润仍受长协比例、开采成本和产量影响。"
+        },
+        {
+          "direction": "下跌",
+          "target": "焦化与钢铁企业",
+          "note": "炼焦煤采购成本可能降低，需同时看焦炭及钢材售价与库存。焦煤不代表电厂使用的动力煤。"
+        }
+      ],
+      "related": [
+        {
+          "code": "000983",
+          "name": "山西焦煤",
+          "direction": "上涨关联观察",
+          "note": "以炼焦煤业务为主，长协价格、煤种结构和其他业务会影响实际收益。",
+          "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-06-13/64e74f2a-c158-484f-bd6d-314682a0e628.PDF",
+          "reviewed": "2026-11-18"
+        },
+        {
+          "code": "000937",
+          "name": "冀中能源",
+          "direction": "上涨关联观察",
+          "note": "煤炭采掘、炼焦煤及动力煤；关注自产煤实际售价和产量。",
+          "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-29/e44b0814-6036-40c4-a477-98173145ea75.PDF",
+          "reviewed": "2026-12-19"
+        },
+        {
+          "code": "601699",
+          "name": "潞安环能",
+          "direction": "上涨关联观察",
+          "note": "主要开采瘦煤、贫瘦煤、贫煤，涉及高炉喷吹煤，关注煤种价差。",
+          "source": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225197396.PDF",
+          "reviewed": "2026-12-19"
         }
       ]
     },

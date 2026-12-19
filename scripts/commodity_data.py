@@ -9,6 +9,7 @@ import time
 import zipfile
 from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -44,6 +45,16 @@ def request(url, **kwargs):
 
 
 def fetch(item):
+    if item['source'] == 'cctd_q5500':
+        raw = request('https://www.cctd.com.cn/Echarts/data/HBHCKJ.php').json()
+        return [[entry['name'], float(entry['age'])] for entry in raw]
+    if item['source'] == 'zhuwang_hog':
+        response = requests.post('https://xt.yangzhu.vip/data/getzhujiahitsdata',
+                                 params={'ptype': '1', 'areano': '-1', 'datetype': '0'}, timeout=(10, 40))
+        response.raise_for_status()
+        return [[entry['pricedate'], float(entry['pigprice'])] for entry in response.json()['data']]
+    if item['source'] == 'mysteel_aus_coal':
+        return australian_coal_quotes(item['symbol'])
     if item['source'] in ('umicore', 'umicore_usd'):
         today = datetime.now(TZ).date()
         quote_type = 'AMUS' if item['source'] == 'umicore_usd' else 'DGVV'
@@ -89,6 +100,72 @@ def fetch(item):
         raw = request('https://hqb.nxin.com/pigindex/getPigIndexChart.shtml', params={'regionId': '0'}).json()['data']
         return [[datetime.fromtimestamp(x[0] / 1000, TZ).date().isoformat(), float(x[6])] for x in raw]
     raise ValueError('Unknown source')
+
+
+def parse_australian_coal_quote(text, symbol):
+    if '澳大利亚远期炼焦煤市场' not in text:
+        return None
+    pattern = re.compile(r'(?<![A-Za-z])' + re.escape(symbol)
+                         + r'[（(][^；;。]*?报价(?:约)?在\s*FOB\s*(\d+(?:\.\d+)?)\s*(?:美金|美元)/吨')
+    match = pattern.search(text)
+    return float(match.group(1)) if match else None
+
+
+def australian_coal_quotes(symbol):
+    from bs4 import BeautifulSoup
+
+    today = datetime.now(TZ).date()
+    quotes = {}
+    try:
+        for published, text in australian_coal_search(today):
+            price = parse_australian_coal_quote(text, symbol)
+            if price is not None:
+                quotes[published[:10]] = price
+        if quotes:
+            return sorted([day, value] for day, value in quotes.items())
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        print('Australian coal search unavailable:', str(exc)[:120], flush=True)
+
+    # The public market notes are also listed on the commodity news page.
+    url = 'https://list1.m.mysteel.com/zhishi/lianjiaomeiyuanqi.html'
+    page = BeautifulSoup(request(url).content, 'html.parser')
+    for block in page.select('dd'):
+        day = block.select_one('.kx-date')
+        body = block.select_one('.kx-p')
+        if day is None or body is None:
+            continue
+        price = parse_australian_coal_quote(body.get_text('', strip=True), symbol)
+        if price is not None:
+            quotes.setdefault(date.fromisoformat(day.get_text(strip=True)).isoformat(), price)
+    if not quotes:
+        raise ValueError('No public Australian FOB grade quotations found')
+    return sorted([day, value] for day, value in quotes.items())
+
+
+@lru_cache(maxsize=1)
+def australian_coal_search(today):
+    """Use the public market-news search, including its ordinary pagination."""
+    url = 'https://search.mysteel.com/searchapi/search/searchFlashNews'
+    params = {
+        'query': '澳大利亚远期炼焦煤市场', 'breedId': '', 'platform': 'msite',
+        'startTime': (today - timedelta(days=31)).isoformat() + ' 00:00:00',
+        'endTime': (today + timedelta(days=1)).isoformat() + ' 00:00:00',
+        'pageSize': 10, 'sortType': 2,
+    }
+    headers = {'token': '-1', 'Origin': 'https://m.mysteel.com', 'Referer': 'https://m.mysteel.com/'}
+    reports = {}
+    for page in range(1, 9):
+        response = requests.post(url, json={**params, 'pageNo': page}, headers=headers, timeout=(10, 15))
+        response.raise_for_status()
+        data = response.json()
+        if data.get('resultCode') != 0 or not isinstance(data.get('dataList'), list):
+            raise ValueError('Unexpected public coal search response')
+        for report in data['dataList']:
+            reports[report['id']] = (report['publishTime'], report['content'])
+        if page * params['pageSize'] >= data['total'] or not data['dataList']:
+            break
+        time.sleep(1)
+    return sorted(reports.values())
 
 
 def molasses_observation(text, published):
