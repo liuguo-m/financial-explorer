@@ -1,20 +1,20 @@
 {
-  "checked": "2026-12-20T00:04+08:00",
-  "last_ok": "2026-12-20T00:04+08:00",
+  "checked": "2026-12-20T09:33+08:00",
+  "last_ok": "2026-12-20T09:33+08:00",
   "feeds": {
-    "彭博经济": 7,
+    "彭博经济": 4,
     "金融时报中国": 25,
     "南华早报": 50,
     "早报中国": 24,
     "早报财经": 24,
-    "增长目标": 17,
-    "央行预期": 10,
+    "增长目标": 15,
+    "央行预期": 12,
     "楼市政策": "无可识别条目",
     "财政预期": 3,
     "早报检索": 100,
-    "中文财政": 30,
+    "中文财政": 28,
     "中文货币": 43,
-    "中文内需": 15,
+    "中文内需": 14,
     "路透社检索": 100,
     "彭博社检索": 100,
     "金融时报检索": 100,
@@ -41,6 +41,16 @@
       "via": true,
       "note": "",
       "kind": "媒体前瞻"
+    },
+    {
+      "day": "2026-11-02",
+      "title": "中国多车企据报与相关部门协商混动汽车出口配额",
+      "topic": "产业贸易",
+      "media": "联合早报",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE92TFVHLXB3N3BmUVlsRG9PSHNzeUNKTHJqV21GUXNNNFNuNVNQNTFPMkxXZXBXeWFDWXlBaHE2bklHUjdGUEdJeXlyWU9pdHg4UXJZbDN6T1BqSjNQRFJha29BWXQ3ejkyLVE?oc=5",
+      "via": true,
+      "note": "",
+      "kind": "消息报道"
     }
   ],
   "related": {
