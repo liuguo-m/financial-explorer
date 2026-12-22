@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-22T19:41+08:00",
-  "last_ok": "2026-12-22T19:41+08:00",
+  "checked": "2026-12-22T20:12+08:00",
+  "last_ok": "2026-12-22T20:12+08:00",
   "feeds": {
     "彭博经济": 20,
     "金融时报中国": 25,
@@ -8,7 +8,7 @@
     "早报中国": 24,
     "早报财经": 24,
     "增长目标": 16,
-    "央行预期": 12,
+    "央行预期": 11,
     "楼市政策": "无可识别条目",
     "财政预期": 2,
     "早报检索": 100,
@@ -29,6 +29,16 @@
       "media": "彭博社",
       "url": "https://www.bloomberg.com/news/articles/2026-12-20/china-plans-more-proactive-fiscal-policy-for-2027-cctv-says",
       "via": false,
+      "note": "",
+      "kind": "媒体前瞻"
+    },
+    {
+      "day": "2026-12-18",
+      "title": "意外！英央行利率按兵不动为明年2月可能放鹰埋下伏笔| 全球财经| 全球",
+      "topic": "货币金融",
+      "media": "联合新闻网",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1nMzBTQnNFMDFJU0ZlWmFtV2FiQTItVWNzWkFyN3RKMVJXd3V6MEx4ZGFKbEU5dHpGNXZhOHRHZlhrUXNfR3hZcFhxU1JKY0g5?oc=5",
+      "via": true,
       "note": "",
       "kind": "媒体前瞻"
     },
