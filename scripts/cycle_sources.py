@@ -80,7 +80,7 @@ def research(data,title,url,s):
                     put(group,name+' · '+field,'天' if group=='T02' else '元/吨',date(*map(int,dates[-1])),v,'月' if group=='T02' else '周')
     if '申银万国' in title:
         put=writer(data,'申万宏源研究',url,day)
-        m=re.search(r'(\d+)月(\d+)日，茅台批价散瓶(\d+)元[^。]{0,28}整箱批价(\d+)元',s)
+        m=re.search(r'(\d+)月(\d+)日，?茅台批价散瓶(\d+)元[^。]{0,28}整箱批价(\d+)元',s)
         if m:
             when=relative(day,m[1],m[2])
             for i,name in enumerate(['散瓶','整箱']):
@@ -90,7 +90,7 @@ def research(data,title,url,s):
                 if price:
                     put('W01',name+'周批价（约）','元/瓶',when,price[1])
     if '华泰证券' in title or '中信建投' in title:
-        m=re.search(r'(\d{1,2})月末?，?(?:全国)?奶牛存栏[\s\S]{0,95}?后备牛环比([+-][\d.]+)万头',s)
+        m=re.search(r'(\d{1,2})月末?，?(?:全国)?奶牛总?存栏[^。]{0,95}?后备牛环比([+-][\d.]+)万头',s)
         if m:
             broker='华泰证券' if '华泰证券' in title else '中信建投'
             writer(data,broker,url,day)('D01','后备奶牛存栏月增量'+('' if broker=='华泰证券' else '（中信建投）'),'万头',relative(day,m[1]),m[2],'月')
@@ -209,17 +209,30 @@ def mark(data, url):
 
 def ea_reports(data,sector,limit):
     import fitz
+    def download(url):
+        try:
+            return get(url).content
+        except requests.Timeout:
+            response=requests.get(url,timeout=(8,28))
+            response.raise_for_status()
+            return response.content
     base='https://www.eafutures.com/yjzx.html?type=77&page='
     urls={}
     for page in range(1,limit+1):
-        for a in soup_at(base+str(page)).select('a.list[href]'):
+        try:
+            soup=BeautifulSoup(download(base+str(page)).decode('utf8'),'html.parser')
+        except requests.RequestException:
+            if not urls:
+                raise
+            break
+        for a in soup.select('a.list[href]'):
             title=clean(a)
             url=urljoin(base,a['href'])
             if url.startswith('https://www.eafutures.com/preview?') and any(
                     v in title and sector in (None,k) for k,v in [('生猪','生猪'),('纯碱','纯碱'),('浮法玻璃','玻璃'),('光伏','多晶硅')]):
                 urls[url]=title
     def read(url,title):
-        with fitz.open(stream=get(url).content,filetype='pdf') as doc:
+        with fitz.open(stream=download(url),filetype='pdf') as doc:
             text='\n'.join(''.join(doc[i].get_text().split()) for i in range(min(6,len(doc))))
         east_asia(data,title,url,text)
         mark(data,url)

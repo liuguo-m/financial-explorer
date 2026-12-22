@@ -4435,6 +4435,10 @@
   "D01 后备奶牛存栏月增量": {
    "freq": "月",
    "rows": {
+    "2026-10-31": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/847790560230/index.phtml",
+     "value": -0.8
+    },
     "2026-11-30": {
      "note": "存栏增量，非总存栏",
      "url": "https://jinguxun.com/article/news/11250744",
@@ -7017,6 +7021,66 @@
   "P03 自繁自养头均利润（开源）": {
    "freq": "周",
    "rows": {
+    "2025-02-07": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/792437372535/index.phtml",
+     "value": 134.32
+    },
+    "2026-03-12": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/826896366057/index.phtml",
+     "value": -283.15
+    },
+    "2026-03-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/828102195615/index.phtml",
+     "value": -344.24
+    },
+    "2026-04-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/828722494666/index.phtml",
+     "value": -381.52
+    },
+    "2026-08-07": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/839603475905/index.phtml",
+     "value": -243.56
+    },
+    "2026-08-21": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/840810903538/index.phtml",
+     "value": -164.75
+    },
+    "2026-08-28": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/841428335892/index.phtml",
+     "value": -167.31
+    },
+    "2026-09-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842035443124/index.phtml",
+     "value": -175.51
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842633779915/index.phtml",
+     "value": -174.07
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843246571269/index.phtml",
+     "value": -190.48
+    },
+    "2026-10-09": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/845058120116/index.phtml",
+     "value": -252.25
+    },
+    "2026-10-16": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/845639622295/index.phtml",
+     "value": -281.65
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/846251958271/index.phtml",
+     "value": -307.38
+    },
+    "2026-10-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/846860460720/index.phtml",
+     "value": -359.42
+    },
+    "2026-11-13": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/848077194270/index.phtml",
+     "value": -446.67
+    },
     "2026-11-20": {
      "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/848674464145/index.phtml",
      "value": -384.61
@@ -7434,6 +7498,50 @@
   "T01 双胶纸 · 每吨毛利": {
    "freq": "周",
    "rows": {
+    "2024-08-22": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": -226.26
+    },
+    "2024-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": -356.29
+    },
+    "2025-06-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": -78.25
+    },
+    "2025-06-26": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": -70.54
+    },
+    "2025-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": -49.28
+    },
+    "2025-07-24": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": -139.37
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": -584.26
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": -576.2
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": -732.76
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": -760.81
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": -863.59
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": -865.11
@@ -7469,6 +7577,50 @@
   "T01 双铜纸 · 每吨毛利": {
    "freq": "周",
    "rows": {
+    "2024-08-22": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": -23.48
+    },
+    "2024-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": -24.81
+    },
+    "2025-06-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 167.37
+    },
+    "2025-06-26": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 203.66
+    },
+    "2025-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 223.25
+    },
+    "2025-07-24": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 164.53
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": -588.49
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": -553.94
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": -747.19
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": -799.7
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": -903.93
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": -905.4
@@ -7504,6 +7656,50 @@
   "T01 白卡纸 · 每吨毛利": {
    "freq": "周",
    "rows": {
+    "2024-08-22": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": -280.26
+    },
+    "2024-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": -452.24
+    },
+    "2025-06-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": -397.86
+    },
+    "2025-06-26": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": -400.22
+    },
+    "2025-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": -382.74
+    },
+    "2025-07-24": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": -462.3
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": -339.97
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": -332.43
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": -533.68
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": -569.31
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": -602.77
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": -613.49
@@ -7539,6 +7735,50 @@
   "T01 箱板纸 · 每吨毛利": {
    "freq": "周",
    "rows": {
+    "2024-08-22": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 503.73
+    },
+    "2024-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 518.57
+    },
+    "2025-06-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 441.53
+    },
+    "2025-06-26": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 434.48
+    },
+    "2025-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 426.79
+    },
+    "2025-07-24": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 402.57
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 376.62
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 485.46
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 224.08
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 222.21
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 339.97
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 240.56
@@ -7574,6 +7814,22 @@
   "T02 双胶纸 · 月度企业库存天数": {
    "freq": "月",
    "rows": {
+    "2025-12-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 18.43
+    },
+    "2026-02-28": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 19.44
+    },
+    "2026-06-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 21.63
+    },
+    "2026-08-31": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 18.75
+    },
     "2026-09-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 19.95
@@ -7593,6 +7849,22 @@
   "T02 白卡纸 · 月度企业库存天数": {
    "freq": "月",
    "rows": {
+    "2025-12-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 14.22
+    },
+    "2026-02-28": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 17.88
+    },
+    "2026-06-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 17.8
+    },
+    "2026-08-31": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 20.14
+    },
     "2026-09-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 17.82
@@ -7612,6 +7884,22 @@
   "T02 铜版纸 · 月度企业库存天数": {
    "freq": "月",
    "rows": {
+    "2025-12-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 22.3
+    },
+    "2026-02-28": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 23.39
+    },
+    "2026-06-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 25.55
+    },
+    "2026-08-31": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 23.48
+    },
     "2026-09-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 24.52
@@ -7631,6 +7919,58 @@
   "T03 化机浆 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 3666.67
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 3750.0
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 3783.33
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 3783.33
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 3766.67
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 3780.0
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 3891.67
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 3883.33
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 3785.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 3616.67
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 3578.33
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 3578.33
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 3578.33
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 3578.33
@@ -7666,6 +8006,58 @@
   "T03 双胶纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 5350.0
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 5212.5
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 5162.5
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 5125.0
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 5125.0
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 5012.5
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 4725.0
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 4725.0
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 4625.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 4537.5
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 4462.5
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 4387.5
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 4312.5
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 4312.5
@@ -7701,6 +8093,58 @@
   "T03 双铜纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 5510.0
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 5500.0
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 5400.0
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 5400.0
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 5400.0
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 5340.0
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 4660.0
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 4690.0
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 4570.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 4450.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 4380.0
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 4365.0
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 4200.0
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 4200.0
@@ -7736,6 +8180,58 @@
   "T03 废书页纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 1473.0
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 1498.0
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 1615.0
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 1585.0
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 1545.0
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 1520.0
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 1748.0
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 1785.0
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 1723.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 1775.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 1805.0
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 1805.0
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 1803.0
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 1823.0
@@ -7771,6 +8267,58 @@
   "T03 废纯报纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 2255.0
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 2225.0
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 1925.0
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 1975.0
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 2035.0
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 2035.0
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 2185.0
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 2235.0
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 2225.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 2225.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 2375.0
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 2355.0
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 2355.0
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 2355.0
@@ -7806,6 +8354,58 @@
   "T03 废黄板纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 1484.0
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 1465.0
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 1468.0
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 1462.0
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 1460.0
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 1490.0
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 1561.0
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 1522.0
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 1632.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 1863.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 1869.0
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 1875.0
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 1779.0
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 1788.0
@@ -7841,6 +8441,58 @@
   "T03 瓦楞纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 2609.38
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 2606.25
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 2530.0
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 2507.5
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 2509.38
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 2513.75
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 2676.25
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 2783.75
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 2823.75
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 3204.38
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 3086.25
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 3080.63
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 3051.88
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 2983.75
@@ -9414,6 +10066,58 @@
   "T03 白卡纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 4400.0
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 4205.0
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 4095.0
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 4065.0
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 4065.0
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 4010.0
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 4269.0
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 4269.0
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 3977.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 4059.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 3889.0
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 3849.0
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 3809.0
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 3798.0
@@ -9449,6 +10153,58 @@
   "T03 白板纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 3552.5
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 3405.0
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 3126.25
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 3126.25
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 3101.25
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 3071.25
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 3698.75
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 3723.75
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 3555.0
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 3617.5
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 3627.5
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 3615.0
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 3475.0
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 3475.0
@@ -9484,6 +10240,58 @@
   "T03 箱板纸 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 3620.6
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 3601.4
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 3486.2
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 3464.0
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 3455.0
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 3448.0
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 3517.2
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 3577.8
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 3618.6
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 3826.8
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 3738.8
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 3739.4
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 3741.2
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 3678.4
@@ -11057,6 +11865,58 @@
   "T03 针叶浆 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 6144.64
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 6282.86
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 5917.14
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 5850.18
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 5801.43
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 5882.86
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 5324.23
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 5257.31
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 5039.23
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 4794.23
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 4954.58
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 4940.63
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 4866.67
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 4882.5
@@ -11092,6 +11952,58 @@
   "T03 阔叶浆 · 价格": {
    "freq": "周",
    "rows": {
+    "2024-08-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/777933113179/index.phtml",
+     "value": 4819.32
+    },
+    "2024-10-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/782265512991/index.phtml",
+     "value": 4760.23
+    },
+    "2025-06-20": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/804014229930/index.phtml",
+     "value": 4134.47
+    },
+    "2025-06-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/804621078907/index.phtml",
+     "value": 4076.32
+    },
+    "2025-07-04": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/805218315466/index.phtml",
+     "value": 4048.95
+    },
+    "2025-07-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/807037497794/index.phtml",
+     "value": 4122.37
+    },
+    "2026-01-30": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/823343677962/index.phtml",
+     "value": 4560.26
+    },
+    "2026-03-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/826371192498/index.phtml",
+     "value": 4565.26
+    },
+    "2026-05-08": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/831825910845/index.phtml",
+     "value": 4548.42
+    },
+    "2026-07-03": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/836649595484/index.phtml",
+     "value": 4413.68
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/842752546495/index.phtml",
+     "value": 4564.21
+    },
+    "2026-09-18": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/843256607052/index.phtml",
+     "value": 4569.74
+    },
+    "2026-10-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846342979600/index.phtml",
+     "value": 4587.11
+    },
     "2026-10-30": {
      "url": "https://jinguxun.com/article/news/11023880",
      "value": 4585.53
@@ -11127,6 +12039,58 @@
   "W01 五粮液周批价（约）": {
    "freq": "周",
    "rows": {
+    "2026-01-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/821442120294/index.phtml",
+     "value": 790.0
+    },
+    "2026-03-01": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/825712980319/index.phtml",
+     "value": 790.0
+    },
+    "2026-03-07": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/826237860277/index.phtml",
+     "value": 790.0
+    },
+    "2026-04-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/828815051238/index.phtml",
+     "value": 790.0
+    },
+    "2026-04-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/829319361185/index.phtml",
+     "value": 790.0
+    },
+    "2026-04-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/830525640250/index.phtml",
+     "value": 790.0
+    },
+    "2026-05-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/832885980318/index.phtml",
+     "value": 790.0
+    },
+    "2026-09-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/841966715954/index.phtml",
+     "value": 790.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/842621460148/index.phtml",
+     "value": 790.0
+    },
+    "2026-09-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843168660099/index.phtml",
+     "value": 780.0
+    },
+    "2026-09-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843855180225/index.phtml",
+     "value": 780.0
+    },
+    "2026-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/845061409396/index.phtml",
+     "value": 780.0
+    },
+    "2026-11-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847449137511/index.phtml",
+     "value": 780.0
+    },
     "2026-11-28": {
      "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849216544978/index.phtml",
      "value": 760.0
@@ -11150,6 +12114,58 @@
   "W01 国窖1573周批价（约）": {
    "freq": "周",
    "rows": {
+    "2026-01-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/821442120294/index.phtml",
+     "value": 830.0
+    },
+    "2026-03-01": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/825712980319/index.phtml",
+     "value": 850.0
+    },
+    "2026-03-07": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/826237860277/index.phtml",
+     "value": 830.0
+    },
+    "2026-04-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/828815051238/index.phtml",
+     "value": 830.0
+    },
+    "2026-04-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/829319361185/index.phtml",
+     "value": 830.0
+    },
+    "2026-04-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/830525640250/index.phtml",
+     "value": 830.0
+    },
+    "2026-05-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/832885980318/index.phtml",
+     "value": 830.0
+    },
+    "2026-09-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/841966715954/index.phtml",
+     "value": 830.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/842621460148/index.phtml",
+     "value": 835.0
+    },
+    "2026-09-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843168660099/index.phtml",
+     "value": 830.0
+    },
+    "2026-09-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843855180225/index.phtml",
+     "value": 830.0
+    },
+    "2026-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/845061409396/index.phtml",
+     "value": 830.0
+    },
+    "2026-11-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847449137511/index.phtml",
+     "value": 830.0
+    },
     "2026-11-28": {
      "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849216544978/index.phtml",
      "value": 830.0
@@ -11207,6 +12223,58 @@
   "W01 茅台批价（散瓶）": {
    "freq": "周",
    "rows": {
+    "2026-01-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/821442120294/index.phtml",
+     "value": 1540.0
+    },
+    "2026-03-01": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/825712980319/index.phtml",
+     "value": 1650.0
+    },
+    "2026-03-07": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/826237860277/index.phtml",
+     "value": 1590.0
+    },
+    "2026-04-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/828815051238/index.phtml",
+     "value": 1570.0
+    },
+    "2026-04-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/829319361185/index.phtml",
+     "value": 1560.0
+    },
+    "2026-04-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/830525640250/index.phtml",
+     "value": 1620.0
+    },
+    "2026-05-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/832885980318/index.phtml",
+     "value": 1655.0
+    },
+    "2026-09-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/841966715954/index.phtml",
+     "value": 1725.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/842621460148/index.phtml",
+     "value": 1720.0
+    },
+    "2026-09-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843168660099/index.phtml",
+     "value": 1730.0
+    },
+    "2026-09-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843855180225/index.phtml",
+     "value": 1710.0
+    },
+    "2026-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/845061409396/index.phtml",
+     "value": 1710.0
+    },
+    "2026-11-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847449137511/index.phtml",
+     "value": 1685.0
+    },
     "2026-11-28": {
      "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849216544978/index.phtml",
      "value": 1665.0
@@ -11230,6 +12298,58 @@
   "W01 茅台批价（整箱）": {
    "freq": "周",
    "rows": {
+    "2026-01-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/821442120294/index.phtml",
+     "value": 1545.0
+    },
+    "2026-03-01": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/825712980319/index.phtml",
+     "value": 1680.0
+    },
+    "2026-03-07": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/826237860277/index.phtml",
+     "value": 1610.0
+    },
+    "2026-04-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/828815051238/index.phtml",
+     "value": 1720.0
+    },
+    "2026-04-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/829319361185/index.phtml",
+     "value": 1660.0
+    },
+    "2026-04-25": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/830525640250/index.phtml",
+     "value": 1665.0
+    },
+    "2026-05-23": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/832885980318/index.phtml",
+     "value": 1685.0
+    },
+    "2026-09-05": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/841966715954/index.phtml",
+     "value": 1740.0
+    },
+    "2026-09-11": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/842621460148/index.phtml",
+     "value": 1735.0
+    },
+    "2026-09-19": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843168660099/index.phtml",
+     "value": 1750.0
+    },
+    "2026-09-27": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843855180225/index.phtml",
+     "value": 1730.0
+    },
+    "2026-10-10": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/845061409396/index.phtml",
+     "value": 1725.0
+    },
+    "2026-11-06": {
+     "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847449137511/index.phtml",
+     "value": 1710.0
+    },
     "2026-11-28": {
      "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849216544978/index.phtml",
      "value": 1670.0

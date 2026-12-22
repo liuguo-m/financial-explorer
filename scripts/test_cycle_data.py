@@ -62,6 +62,12 @@ class TestCycles(unittest.TestCase):
         sources.flash(d,item)
         self.assertEqual(d['series']['S01 组件产能利用率']['rows']['2025-11-30']['value'],43)
 
+    def test_replacement_cows(self):
+        d={'series':{}}
+        sources.research(d,'华泰证券 2025-11-10','https://stock.finance.sina.com.cn/',
+                         '10月末，全国奶牛总存栏579.1万头，其中成母牛环比+2.7万头、对应后备牛环比-0.8万头')
+        self.assertEqual(d['series']['D01 后备奶牛存栏月增量']['rows']['2025-10-31']['value'],-0.8)
+
     def test_price_specs(self):
         d={'series':{}}
         for spec in ['4.8/5mm','5/6mm']:
