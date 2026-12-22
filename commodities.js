@@ -8,12 +8,12 @@ function link(text,url){const a=node('a',text);a.href=url;return a;}
 async function readJSON(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('读取失败 '+r.status);return r.json();}
 function list(){
  const q=el('searchCommodity').value.trim().toLowerCase(),only=el('onlyAttention').checked;
- const items=commodityState.items.filter(x=>(x.name+x.symbol).toLowerCase().includes(q)&&(!only||x.attention));
+ const items=stocksFor(page).filter(x=>(x.name+x.symbol).toLowerCase().includes(q)&&(!only||x.attention));
  el('commodityRows').replaceChildren();el('empty').hidden=items.length>0;
  for(const x of items){const tr=node('tr');tr.classList.toggle('selected',commodityState.selected===x.id);
   const title=node('td'),button=node('button',x.name);button.onclick=()=>select(x.id);title.append(button,node('small',x.basis+' · '+x.frequency));tr.append(title);
   const price=node('td',fmt(x.price)+' '+x.unit);price.append(node('small',x.latest_date||'暂无数据'));tr.append(price);
-  for(const y of [1,5,10]){const w=x.windows?.[y];tr.append(node('td',percent(w),w?.complete&&w.percentile<=10?'low-rank':''));}
+  for(const y of [1,5,10]){const w=x.windows?.[y];tr.append(node('td',percent(w),w?.complete&&!x.stale&&!x.error?rankClass(w.percentile):''));}
   tr.append(node('td',x.error?'检查失败，保留历史':x.stale?'数据过期':x.attention?'关注：三周期低位':'未满足关注条件',x.error||x.stale?'commodity-error':''));el('commodityRows').append(tr);
  }
 }
@@ -32,7 +32,7 @@ async function select(id){
  if(!el('coalHistory').hidden)loadCoalHistory(ticket);
  el('hints').replaceChildren(...x.hints.map(h=>node('div',`${h.direction}：${h.target}。${h.note}`,'hint-row')));
  el('related').replaceChildren();for(const r of x.related||[]){const p=node('p');p.append(link(`${r.name} ${r.code}`,`./index.html?stock=${encodeURIComponent(r.code)}`),document.createTextNode(`${r.direction}：${r.note} `),link('业务依据',r.source),document.createTextNode(' 核对：'+r.reviewed));el('related').append(p);}
- el('windowStats').replaceChildren(...[1,5,10].map(y=>{const w=x.windows?.[y];const box=node('div',undefined,'window-stat');box.append(node('strong',`${y}年：${percent(w)}`),node('p',w?`区间位置 ${fmt(w.position,1)}% · ${w.samples} 个样本`:'暂无数据'),node('small',w?`最低 ${fmt(w.min)} / 最高 ${fmt(w.max)} ${x.unit}`:''));return box;}));
+ el('windowStats').replaceChildren(...[1,5,10].map(y=>{const w=x.windows?.[y];const box=node('div',undefined,'window-stat');box.append(node('strong',`${y}年：${percent(w)}`,x.stale||x.error?'':rankClass(w?.percentile)),node('p',w?`区间位置 ${fmt(w.position,1)}% · ${w.samples} 个样本`:'暂无数据'),node('small',w?`最低 ${fmt(w.min)} / 最高 ${fmt(w.max)} ${x.unit}`:''));return box;}));
  el('chart').textContent='加载历史…';el('chartReadout').textContent='移动或点按曲线查看价格。';
  try{if(!commodityState.cache.has(id))commodityState.cache.set(id,await readJSON(`./data/commodity_${id}.json`));if(ticket===commodityState.request)draw(x);}catch(e){if(ticket===commodityState.request)el('chart').textContent=e.message;}
 }
@@ -72,7 +72,7 @@ function draw(item,archive=false){
  chart.replaceChildren(svg);
 }
 window.addEventListener('resize',()=>{if(!el('coalHistory').hidden&&commodityState.cache.has(coalArchive.id))draw(coalArchive,true);});
-async function init(){try{const data=await readJSON('./data/commodities.json');commodityState.items=data.items;for(const x of data.items){const age=(Date.now()-Date.parse(x.latest_date+'T00:00:00+08:00'))/86400000;if(!Number.isFinite(age)||age>x.stale_days+1){x.stale=true;x.attention=false;}}el('updated').textContent='最近检查：'+new Date(data.checked_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})+'（北京时间）。工作日18:00自动检查；行情日期见下表。';const hits=data.items.filter(x=>x.attention);el('alerts').replaceChildren();if(!hits.length)el('alerts').textContent='当前没有同时满足三周期低位条件的品种。';for(const x of hits){const b=node('button',x.name+' · 关注','attention-chip');b.onclick=()=>select(x.id);el('alerts').append(b);}list();if(data.items.length)await select(hits[0]?.id||data.items[0].id);}catch(e){el('alerts').textContent='商品数据加载失败：'+e.message;}}
+async function init(){try{const [data,extra]=await Promise.all([readJSON('./data/commodities.json'),readJSON('./data/cycles.json').catch(()=>null)]);cycleData=extra;commodityState.items=data.items;for(const x of data.items){const age=(Date.now()-Date.parse(x.latest_date+'T00:00:00+08:00'))/86400000;if(!Number.isFinite(age)||age>x.stale_days+1){x.stale=true;x.attention=false;}}el('updated').textContent='最近检查：'+new Date(data.checked_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})+'（北京时间）。工作日18:00自动检查；行情日期见下表。';const hits=data.items.filter(x=>x.attention);el('alerts').replaceChildren();if(!hits.length)el('alerts').textContent='当前没有同时满足三周期低位条件的品种。';for(const x of hits){const b=node('button',x.name+' · 关注','attention-chip');b.onclick=()=>goSector(groupOf(x.id),x.id);el('alerts').append(b);}openSector();}catch(e){el('alerts').textContent='商品数据加载失败：'+e.message;}}
 el('searchCommodity').oninput=list;el('onlyAttention').onchange=list;el('chartWindow').onchange=()=>{const x=commodityState.items.find(i=>i.id===commodityState.selected);if(x&&commodityState.cache.has(x.id))draw(x);};init();
 
 window.addEventListener('resize',()=>{const x=commodityState.items.find(i=>i.id===commodityState.selected);if(x&&commodityState.cache.has(x.id))draw(x);});
