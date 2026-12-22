@@ -9,3 +9,16 @@ header{padding:12px 20px}header h1{font-size:23px;margin:2px 0}header nav a{colo
 #cyclePanel .cycleHeading{background:#eaf1f6;color:#214668;font-weight:bold;font-size:13px}
 #cyclePanel .commodity-table td{padding:5px 8px;max-width:none}#cyclePanel .commodity-table td[colspan]{white-space:normal}#cyclePanel button{border:0;color:#095b83;background:transparent;cursor:pointer;text-align:left;padding:0}#cyclePanel details{margin-top:12px}#cyclePanel a{color:#086185}#cyclePanel svg{vertical-align:middle}#cyclePanel tr:hover{background:#f6fafc}#cyclePanel details p{font-size:13px}
 @media(max-width:620px){#sectorTabs{display:grid;grid-template-columns:repeat(3,1fr)}#sectorTabs button{min-width:0;padding:4px 5px}#sectorTabs small{font-size:10px}#cyclePanel{margin-top:10px}#cyclePanel .commodity-table td:first-child{min-width:112px;max-width:145px;white-space:normal}}
+
+#cyclePanel .cyclePlot{background:#f6fafb;border:1px solid #d7e6ea;border-radius:8px;padding:10px;margin:10px 0;font-size:13px}
+#cyclePanel .cyclePlot h2{margin:0 auto 0 0;font-size:15px}
+#cyclePanel .cyclePlot button{padding:5px 9px;border-radius:5px}
+#cyclePanel .cyclePlot button[aria-pressed=true]{background:#10596d;color:white}
+#cyclePanel .cyclePlot svg{width:100%;font:12px system-ui;touch-action:pan-y;cursor:crosshair}
+#cyclePanel .cyclePlot details{max-height:155px;overflow:auto;margin-top:4px;line-height:1.9}
+#cyclePanel .cycleActive td{background:#e6f4f6}
+#cyclePanel .cycleReadout{min-height:20px;color:#365463}
+#cyclePanel .commodity-table{max-height:65vh}
+#cyclePanel .commodity-table td small{display:block;color:#647689}
+#cyclePanel .commodity-table td:first-child:not([colspan]){position:sticky;left:0;background:#f5fafb;z-index:1}
+#cyclePanel .commodity-table thead th{position:sticky;top:0;z-index:2;background:#edf4f7;color:#214668}

@@ -47,17 +47,21 @@ jobs:
           pip install opencc-python-reimplemented==0.1.7
           python scripts/test_policy_news.py
           python scripts/policy_news.py
+          if [ "${{ github.event.schedule }}" = '0 11,23 * * *' ]; then
+            python scripts/cycle_data.py --weekly-reports
+            git add data/cycles.json
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/policy.json data/policy_snapshot.js
           if ! git diff --cached --quiet; then
-            git commit -m 'Refresh China policy watch'
+            git commit -m 'Refresh policy watch and weekly research feed'
             git push
           fi
       - name: Update commodities and preserve daily history
         if: github.event_name != 'issues' && github.event.schedule != '0 11,23 * * *'
         run: |
-          pip install playwright
+          pip install playwright pymupdf
           python scripts/test_commodity_data.py
           python scripts/test_cycle_data.py
           python scripts/commodity_data.py

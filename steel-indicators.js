@@ -54,18 +54,15 @@ async function loadSteelIndicators() {
         if (rows.length) {
             const [date, latest] = rows[0];
             cell(tr, format.format(latest.value) + ' ' + unit);
-            const periodPicker = document.getElementById('rankPeriod');
-            const updateRank = () => {
-                tr.cells[2].querySelector('small')?.remove();
-                const n = seriesRank({freq:frequency, rows:history[key]}, periodPicker.value);
-                if (n === null) return;
-                const tag = document.createElement('small');
-                tag.textContent = periodPicker.value + '年分位 ' + format.format(n) + '%';
-                tag.className = rankClass(n);
-                tr.cells[2].append(tag);
-            };
-            updateRank();
-            periodPicker.addEventListener('change', updateRank);
+            const tags=document.createElement('small');
+            for(const y of [1,5,10]){
+                const n=seriesRank({freq:frequency,rows:history[key]},y);
+                const tag=document.createElement('span');
+                tag.textContent=y+'年 '+(n===null?'—':format.format(n)+'%');
+                tag.className=rankClass(n);
+                tags.append(tag,'　');
+            }
+            tr.cells[2].append(tags);
             cell(tr, period(key, date, latest));
             tr.insertCell().append(source(latest.url, key === 'capacity' || key === 'margin' ? '国家统计局' : 'Mysteel'));
         } else {

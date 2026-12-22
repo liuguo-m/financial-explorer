@@ -46,6 +46,8 @@ def request(url, **kwargs):
 
 NBS_URL = 'https://www.stats.gov.cn/sj/zxfb/'
 NBS_PRODUCTS = {
+    **{(name,'吨'):'cycle:'+name for name in ('普通硅酸盐水泥（P.O42.5散装）','浮法平板玻璃（5/6mm）','纸浆（进口针叶浆）','瓦楞纸（AA级120g）')},
+    ('多晶硅（致密料）','千克'): 'cycle:多晶硅（致密料）',
     ('生猪（外三元）', '千克'): 'hog_crossbred_nbs',
     ('山西优混（5500大卡）', '吨'): 'thermal_coal_nbs',
 }

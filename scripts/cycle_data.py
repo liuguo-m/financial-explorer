@@ -59,6 +59,13 @@ def milk(data, text, url):
     return 1
 
 
+def cement_text(soup):
+    body=soup.select_one('#text')
+    if not body or not soup.title:
+        raise ValueError('Missing article body')
+    return ''.join((soup.title.get_text()+body.get_text()).split())
+
+
 def cement(data, text, url):
     m=re.search(r'/a/(\d{6})\d{2}/',url)
     if not m or '全国水泥价格' not in text[:130] or '周报' not in text[:130]:
@@ -70,7 +77,7 @@ def cement(data, text, url):
     for key,label,pattern,unit in [
         ('C01','全国水泥出库量',r'出库量(?:为|降至|达)?([\d.]+)万吨','万吨'),
         ('C02','全国窑线运转率',r'(?:全国|供给端)窑线运转率(?:为|降至|升至|达)?([\d.]+)%','%'),
-        ('C03','全国水泥价格指数',r'全国水泥价格指数(?:报|为)?([\d.]+)元/吨','元/吨')]:
+        ('C03','全国水泥价格指数',r'全国水泥价格指数(?:报|为|收于)?([\d.]+)元/吨','元/吨')]:
         match=re.search(pattern,text)
         if match:
             store(data,key,label,unit,str(day),float(match[1]),'百年建筑',url,note='周报发布日，运转率受季节性错峰影响')
@@ -135,18 +142,24 @@ def liquor(data,code,limit):
             store(data,'W03',COMPANIES[code]+' · 单季销售收现比','%',day,ratio,'东方财富',link,'季','销售收现与营业收入分别差分后相除，可超过 100%')
 
 
-def update(data, sector=None, backfill=False):
+def update(data, sector=None, backfill=False, weekly_reports=False):
     def url(k):
         return data['links'][k][1]
     def run(k,fn):
         status=data.setdefault('checks',{}).setdefault(k,{})
         status['checked']=datetime.now(TZ).isoformat(timespec='minutes')
+        before=sum(len(s['rows']) for s in data['series'].values())
         try:
             fn()
             status.update(ok=status['checked'],error=None)
         except Exception as exc:
             status['error']=type(exc).__name__
             print(k,type(exc).__name__,flush=True)
+        status['added']=sum(len(s['rows']) for s in data['series'].values())-before
+    if weekly_reports:
+        from cycle_sources import agriculture
+        run('国信证券',lambda:agriculture(data))
+        return
     def reports(k,pattern,parser):
         links=[]
         for a in html(url(k)).select('a[href]'):
@@ -160,7 +173,9 @@ def update(data, sector=None, backfill=False):
             if not backfill and u in data.get('processed',[]):
                 continue
             try:
-                count=parser(data,''.join(html(u).stripped_strings).replace(' ',''),u)
+                article=html(u)
+                text=cement_text(article) if k=='C-A' else ''.join(article.stripped_strings).replace(' ','')
+                count=parser(data,text,u)
                 if count < (3 if k=='C-A' else 1):
                     raise ValueError('Missing data')
             except (ValueError,requests.RequestException) as exc:
@@ -182,6 +197,8 @@ def update(data, sector=None, backfill=False):
     if sector in (None,'白酒'):
         for code in COMPANIES:
             run(code,lambda:liquor(data,code,48 if backfill else 6))
+    from cycle_sources import refresh
+    refresh(data,sector,backfill,run)
 
 
 def save(data):
@@ -192,9 +209,10 @@ def save(data):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--industry',choices=['水泥','光伏','白酒','原奶'])
+    parser.add_argument('--industry',choices=['水泥','光伏','白酒','原奶','生猪','造纸','浮法玻璃','纯碱'])
     parser.add_argument('--backfill',action='store_true')
+    parser.add_argument('--weekly-reports',action='store_true')
     args=parser.parse_args()
     data=json.loads(PATH.read_text(encoding='utf8'))
-    update(data,args.industry,args.backfill)
+    update(data,args.industry,args.backfill,args.weekly_reports)
     save(data)

@@ -2,6 +2,7 @@ import json
 import unittest
 from bs4 import BeautifulSoup
 import cycle_data as c
+import cycle_sources as sources
 
 
 class TestCycles(unittest.TestCase):
@@ -35,6 +36,37 @@ class TestCycles(unittest.TestCase):
         html='<p>2025/01/15更新</p><table><tr><th>项目</th><th>高点</th><th>低点</th><th>均价</th></tr><tr><td>N型致密料 (RMB)</td><td>42</td><td>32</td><td>35</td></tr></table>'
         self.assertEqual(c.solar(data,BeautifulSoup(html,'html.parser'),'https://www.energytrend.cn/'),1)
         self.assertEqual(next(iter(data['series'].values()))['rows']['2025-01-15']['value'],35)
+
+    def test_article_scope(self):
+        soup=BeautifulSoup('<title>周报：全国水泥价格</title><div id="text">概述：全国窑线运转率35%</div><aside>出库量99万吨</aside>','html.parser')
+        data={'series':{}}
+        self.assertEqual(c.cement(data,c.cement_text(soup),'https://www.100njz.com/a/25121115/example.html'),1)
+        self.assertNotIn('C01 全国水泥出库量',data['series'])
+
+    def test_week_and_inventory_dates(self):
+        d={'series':{}}
+        text='本周，国内纯碱产量70万吨。截至2025年12月11日，国内纯碱厂家总库存100万吨。氨碱法纯碱理论利润-92.38元/吨'
+        for _ in range(2):
+            sources.east_asia(d,'纯碱202512192025.12.22','https://www.eafutures.com/',text)
+        self.assertIn('2025-12-11',d['series']['A02 国内纯碱厂家库存']['rows'])
+        self.assertEqual(d['series']['A03 氨碱法理论利润']['rows']['2025-12-19']['value'],-92.38)
+        self.assertEqual(len(d['series']),3)
+        self.assertNotIn('revisions',d)
+
+    def test_actual_only(self):
+        d={'series':{}}
+        item=dict(inArticleUrl='https://xny.mysteel.com/a/',publishTime='2025-12-02',content='据预计，2025年11月光伏组件国内企业产能利用率在40%')
+        sources.flash(d,item)
+        self.assertFalse(d['series'])
+        item['content']='2025年11月光伏组件国内企业产能利用率在43%。预计12月份为45%'
+        sources.flash(d,item)
+        self.assertEqual(d['series']['S01 组件产能利用率']['rows']['2025-11-30']['value'],43)
+
+    def test_price_specs(self):
+        d={'series':{}}
+        for spec in ['4.8/5mm','5/6mm']:
+            sources.nbs(d,'浮法平板玻璃（'+spec+'）','2025-12-10',1234,'https://www.stats.gov.cn/')
+        self.assertEqual(len(d['series']),2)
 
     def test_coverage(self):
         data=json.loads(c.PATH.read_text(encoding='utf8'))
