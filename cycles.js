@@ -18,8 +18,13 @@ function median(a){
  return (a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2;
 }
 const sampling={
- 日:[12,12,200],周:[21,23,40],旬:[32,32,30],半月:[40,40,19],月:[65,65,10],季:[155,100,4]
+ 日:[12,12,200],周:[21,23,40],旬:[32,32,30],半月:[40,40,19],月:[65,65,10],季:[155,100,4],
+ '月（3–12月）':[65,65,10]
 };
+function seriesStale(s,day){
+ // January and February are not published separately in the industrial output tables.
+ return ageDays(day)>(s.freq==='月（3–12月）'&&day.endsWith('-12-31')?120:sampling[s.freq][0]);
+}
 function since(day,y){
  const end=new Date(day);
  end.setUTCFullYear(end.getUTCFullYear()-Number(y));
@@ -28,10 +33,14 @@ function since(day,y){
 function seriesRank(series,y){
  const rows=Object.entries(series.rows).sort(),last=rows.at(-1);
  const rule=sampling[series.freq];
- if(!last||!rule||ageDays(last[0])>rule[0])return null;
+ if(!last||!rule||seriesStale(series,last[0]))return null;
  const cutoff=since(last[0],y),windowRows=rows.filter(([day])=>day>=cutoff);
  if(rows[0][0]>cutoff||windowRows.length<y*rule[2])return null;
- if(windowRows.some(([day,r],i)=>!Number.isFinite(r.value)||(Date.parse(day)-Date.parse(i?windowRows[i-1][0]:cutoff))/86400000>rule[1]))return null;
+ if(windowRows.some(([day,r],i)=>{
+  const prev=i?windowRows[i-1][0]:cutoff;
+  const seasonal=series.freq==='月（3–12月）'&&prev.endsWith('-12-31')&&day.endsWith('-03-31');
+  return !Number.isFinite(r.value)||(Date.parse(day)-Date.parse(prev))/86400000>(seasonal?91:rule[1]);
+ }))return null;
  const price=last[1].value;
  return windowRows.reduce((s,[,r])=>s+(r.value<price?1:r.value===price ? 0.5 : 0),0)*100/windowRows.length;
 }
@@ -159,9 +168,9 @@ function showSector(k,preferred){
  else{commodityState.selected=null;commodityState.request++;}
 }
 const cycleFeeds={
- A:['东亚期货'],C:['C-A','国家统计局'],P:['东亚期货','国信证券','天风证券','开源证券','自繁自养利润'],
- G:['国家统计局','东亚期货','长江期货'],W:['申银万国'],D:['中信建投','华泰证券','国信证券','中银国际证券','D-B'],
- S:['东亚期货','光伏组件产能利用率','国家统计局','S-D'],T:['华安证券','国家统计局']
+ A:['东亚期货','纯碱月产量'],C:['C-A','国家统计局'],P:['东亚期货','国信证券','天风证券','开源证券','华源证券','自繁自养利润'],
+ G:['国家统计局','东亚期货','长江期货'],W:['申银万国'],D:['中信建投','华泰证券','国信证券','中银国际证券','D-B','河南省奶业协会','集贸市场转载'],
+ S:['东亚期货','光伏组件产能利用率','国家统计局','S-D','光伏月产量','InfoLink'],T:['华安证券','国家统计局']
 };
 function showCycle(prefix,label){
  const panel=el('cyclePanel');panel.replaceChildren(node('h2',label+' · 周期指标'));
@@ -181,7 +190,7 @@ function showCycle(prefix,label){
    if(!name.startsWith(key+' '))continue;
    const rows=Object.entries(s.rows).sort(),[d,r]=rows.at(-1),prev=rows.at(-2),tr=body.insertRow();
    const b=node('button',name.slice(4));tr.insertCell().append(b);
-   const stale=ageDays(d)>sampling[s.freq][0];
+   const stale=seriesStale(s,d);
    tr.insertCell().textContent=fmt(r.value)+' '+s.unit;
    const day=tr.insertCell();day.append(d,node('small',s.freq+' · '+rows.length+'期'+(stale?' · 过期':'')));
    const graph=tr.insertCell();graph.append(plotCycle(rows,s));
@@ -194,7 +203,7 @@ function showCycle(prefix,label){
    const delta=prev?r.value-prev[1].value:null;
    tr.insertCell().textContent=prev?(delta>0?'+':'')+fmt(delta)+(s.unit==='%'?' 个百分点':''):'—';
    const a=link(s.source,r.url);a.target='_blank';a.rel='noopener';tr.insertCell().append(a);
-   if(['浙商期货','万联证券'].includes(s.source)||/4.8[-/]5mm|漂白化学浆|高强|袋装/.test(name))a.after(node('small','历史摘录'));
+   if(s.archive||['浙商期货','万联证券'].includes(s.source)||/4.8[-/]5mm|漂白化学浆|高强|袋装/.test(name))a.after(node('small','历史摘录'));
    const selectChart=()=>{
     active?.classList.remove('cycleActive');active=tr;tr.classList.add('cycleActive');
     showChart(host,name,s);

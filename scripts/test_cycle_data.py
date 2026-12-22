@@ -74,6 +74,38 @@ class TestCycles(unittest.TestCase):
             sources.nbs(d,'浮法平板玻璃（'+spec+'）','2025-12-10',1234,'https://www.stats.gov.cn/')
         self.assertEqual(len(d['series']),2)
 
+    def test_old_weeklies(self):
+        d={'series':{}}
+        sources.east_asia(d,'纯碱202306092023.06.10','https://www.eafutures.com/',
+            '本周纯碱产量60万吨。本周纯碱厂库24万吨；隆众华东联碱毛利993元/吨')
+        self.assertIn('A02 纯碱厂库（按报告周）',d['series'])
+        self.assertNotIn('A02 国内纯碱厂家库存',d['series'])
+        sources.east_asia(d,'纯碱202306162023.06.17','https://www.eafutures.com/',
+            '截至本周四，国内纯碱厂家总库存27万吨')
+        self.assertIn('2023-06-15',d['series']['A02 国内纯碱厂家库存']['rows'])
+
+    def test_dairy_reprint(self):
+        d={'series':{}}
+        soup=BeautifulSoup('<span>2016-01-08</span><div class="content">采集日为12月30日，内蒙古、河北等10个奶牛主产省（区）生鲜乳平均价格3.54元/公斤</div>','html.parser')
+        self.assertTrue(sources.dairy_bulletin(d,soup,'https://www.jbzyw.com/'))
+        self.assertIn('2015-12-30',d['series']['D02 10 个主产省生鲜乳均价']['rows'])
+
+    def test_monthly_output(self):
+        rows=''.join(f'<tr><td>1</td><td>2024年{m}月</td><td>101</td><td>213</td><td>4</td><td>6</td></tr>' for m in range(1,9))
+        soup=BeautifulSoup('<title>纯碱（碳酸钠）产量</title><table><tr><th>当月产量(万吨)</th></tr>'+rows+'</table>','html.parser')
+        d={'series':{}}
+        sources.production(d,'纯碱',soup,c.date(2025,1,1))
+        series=d['series']['A01 全国纯碱（碳酸钠）月产量']
+        self.assertEqual(len(series['rows']),6)
+        self.assertEqual(series['rows']['2024-03-31']['value'],101)
+
+    def test_solar_range(self):
+        d={'series':{}}
+        url='https://www.infolink-group.com/energy-article/cn/pv-spot-price-20200603'
+        sources.silicon_review(d,'更新日期|June03,2020|本周单晶用料价格落在每公斤58-60元人民币。预计致密料每公斤80-85元人民币',url)
+        self.assertEqual(len(d['series']),2)
+        self.assertEqual(d['series']['S03 单晶用料周评价格区间下限']['rows']['2020-06-03']['value'],58)
+
     def test_coverage(self):
         data=json.loads(c.PATH.read_text(encoding='utf8'))
         self.assertEqual(set(data['metrics']),{key[:3] for key in data['series']})

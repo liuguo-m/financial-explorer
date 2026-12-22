@@ -45,12 +45,20 @@ def east_asia(data, title, url, text):
         if m:
             put(key,label,unit,day,m[1],note='按周报标记日')
     if '纯碱' in title and '玻璃' not in title:
-        weekly('A01','国内纯碱周产量','万吨',r'本周，(?:周内)?(?:国内)?纯碱产量(?:为)?([\d.]+)万吨')
+        weekly('A01','国内纯碱周产量','万吨',r'本周，?(?:周内)?(?:国内)?纯碱产量(?:为)?([\d.]+)万吨')
+        weekly('A03','华东联碱毛利（隆众）','元/吨',r'隆众华东联碱毛利([-+\d.]+)元/吨')
+        weekly('A03','华北氨碱毛利（隆众）','元/吨',r'华北氨碱毛利([-+\d.]+)元/吨')
         weekly('A03','联碱法理论利润（双吨）','元/吨',r'联碱法纯碱理论利润[（(]双吨[）)]为?([-+\d.]+)元/吨')
         weekly('A03','氨碱法理论利润','元/吨',r'氨碱法纯碱理论利润为?([-+\d.]+)元/吨')
         m=re.search(r'截至(20\d\d)年(\d+)月(\d+)日，国内纯碱厂家总库存为?([\d.]+)万吨',text)
         if m:
             put('A02','国内纯碱厂家库存','万吨',date(*map(int,m.groups()[:3])),m[4])
+        elif '截至本周四，国内纯碱厂家总库存' in text and day.weekday() in (3,4,5,6):
+            stock=re.search(r'截至本周四，国内纯碱厂家总库存([\d.]+)万吨',text)
+            if stock:
+                put('A02','国内纯碱厂家库存','万吨',day-timedelta(days=day.weekday()-3),stock[1],note='报告明确为本周四')
+        else:
+            weekly('A02','纯碱厂库（按报告周）','万吨',r'本周，?(?:国内纯碱厂家总库存|纯碱厂库)([\d.]+)万吨')
     elif '玻璃' in title and '纯碱' not in title:
         weekly('G01','全国浮法玻璃周产量','万吨',r'全国浮法玻璃产量为?([\d.]+)万吨')
         for key,label,unit,pattern in [
@@ -63,10 +71,131 @@ def east_asia(data, title, url, text):
         weekly('S02','多晶硅工厂库存','万吨',r'工厂库存为?([\d.]+)万吨')
     elif '生猪' in title:
         weekly('P03','自繁自养利润（母猪50头以下）','元/头',r'自繁自养模式母猪50头以下规模出栏肥猪利润为([-+\d.]+)元/头')
+        weekly('P03','自繁自养利润（母猪50头以下）','元/头',r'本周小于50头自繁自养利润为([-+\d.]+)元/头')
+        weekly('P03','自繁自养利润（母猪5000头以上）','元/头',r'大于5000头自繁自养利润为([-+\d.]+)元/头')
+        m=re.search(r'(20\d\d)年(\d+)月涌益数据能繁母猪存栏(\d{6,7})头，月环比([+-]?[\d.]+)%',text)
+        if m:
+            period=month_end(int(m[1]),int(m[2]))
+            put('P02','涌益样本能繁母猪存栏','头',period,m[3],'月','东亚期货转述，非全国总量')
+            writer(data,'涌益',url,day)('P02','涌益 · 能繁母猪存栏环比','%',period,m[4],'月','东亚期货转述')
+
+
+OUTPUT_TABLES={
+    '纯碱':('a02090l','A01','纯碱（碳酸钠）','万吨'),
+    '光伏':('a02092e','S01','太阳能电池（光伏电池）','万千瓦'),
+}
+
+
+def production(data, industry, soup, today):
+    code,key,product,unit=OUTPUT_TABLES[industry]
+    url='https://s.askci.com/data/industry/'+code+'/'
+    if product+'产量' not in clean(soup.title):
+        raise ValueError('Wrong product')
+    table=next(t for t in soup.select('table') if '当月产量('+unit+')' in clean(t))
+    points={}
+    for tr in table.select('tr'):
+        cells=[clean(c) for c in tr.select('td')]
+        if len(cells)!=6 or not re.fullmatch(r'20\d\d年\d+月',cells[1]):
+            continue
+        y,m=map(int,re.findall(r'\d+',cells[1]))
+        day=month_end(y,m)
+        if day>today or y<2015 or m<3 or not re.fullmatch(r'\d+(?:\.\d+)?',cells[2]):
+            continue
+        value=float(cells[2])
+        if value<=0 or (day in points and points[day]!=value):
+            raise ValueError('Invalid monthly output')
+        points[day]=value
+    if len(points)<6:
+        raise LookupError('No output table')
+    for day,value in points.items():
+        store(data,key,'全国'+product+'月产量',unit,str(day),value,'中商产业研究院',url,'月（3–12月）',
+              '规模以上工业当月产量，1–2月合并披露，不拆分。'+('光伏电池产量，不代表组件产能利用率。' if key=='S01' else '与周度调研分列。'))
+
+
+def dairy_bulletin(data,soup,url):
+    body=soup.select_one('#content') or soup.select_one('.content')
+    if not body:
+        return False
+    s=clean(body)
+    pub=re.search(r'20\d\d-\d\d-\d\d',clean(soup.select_one('.attr') or soup))
+    m=re.search(r'采集日为(\d+)月(\d+)日',s)
+    price=re.search(r'10个(?:奶牛)?主产省(?:份|（区）|\(区\))?生鲜乳平均价格为?(\d+\.\d+)元/公斤',s)
+    if not (pub and m and price and 1<float(price[1])<8):
+        return False
+    day=date.fromisoformat(pub[0])
+    sample=relative(day,m[1],m[2])
+    if not 0<=(day-sample).days<=90:
+        return False
+    writer(data,'农业农村部',url,day)('D02','10 个主产省生鲜乳均价','元/公斤',sample,price[1],
+        note='农业部门集贸市场监测，按采集日。转载于 '+pub[0])
+    return True
+
+
+def dairy_index(data,base,pattern):
+    urls={}
+    for a in soup_at(base).select('a[href]'):
+        link=urljoin(base,a['href'])
+        if re.search(pattern,clean(a)) and link.startswith(base.split('/',3)[0]+'//'+base.split('/')[2]+'/'):
+            urls[link]=clean(a)
+    def parse(url,title):
+        if not dairy_bulletin(data,soup_at(url),url):
+            raise LookupError('No dated milk price')
+        mark(data,url)
+    crawl(data,dict(list(urls.items())[:3]),parse)
+
+
+def silicon_review(data,text,url):
+    # Separate domestic ranges by grade. A quoted spread is not an average trade.
+    stamp=re.fullmatch(r'https://www\.infolink-group\.com/energy-article/cn/pv-spot-price-(20\d{6})',url)
+    if not stamp or '更新日期' not in text:
+        return
+    day=datetime.strptime(stamp[1],'%Y%m%d').date()
+    article=text.split('更新日期',1)[1]
+    if day.strftime('%B%d,%Y') not in article[:25]:
+        return
+    put=writer(data,'InfoLink',url,day)
+    section=article.split('|硅片')[0][:900]
+    grades={'单晶用硅料':'单晶用料','单晶用料':'单晶用料','多晶用料':'多晶用料',
+            '致密块料':'致密料','致密料':'致密料','致密复投料':'致密复投料',
+            '颗粒硅':'颗粒硅','N型复投料':'N型复投料','多晶硅料':'多晶硅料'}
+    for sentence in re.split(r'[。|；]',section):
+        if re.search('预计|预期|将会|下周|不排除|有望|可能|目标价|有机会|预测|传闻|试探|希望|拟定|海外|美元|美金|前期|意向|预估|小方锭',sentence):
+            continue
+        for m in re.finditer(r'每公斤(\d{2,3}(?:\.\d+)?)[-~至－–—～](\d{2,3}(?:\.\d+)?)(?:元人民币|人民币|元范围|元区间)',sentence):
+            prefix=sentence[:m.start()]
+            match=re.search('('+'|'.join(grades)+r')([^，、]{0,18})$',prefix)
+            if not match or re.search('幅度|涨幅|跌幅|价差|降幅|上涨|下跌|下滑|上调|下调|调降|成本|增幅|涨价|跌价|小幅|不含税|增减',match[2]):
+                continue
+            if not 15<=float(m[1])<=float(m[2])<=400:
+                continue
+            for bound,v in [('下限',m[1]),('上限',m[2])]:
+                put('S03',grades[match[1]]+'周评价格区间'+bound,'元/公斤',day,v,
+                    note='InfoLink 周评披露的国内人民币区间，按报告日标记，非成交均价。')
+
+
+def infolink(data):
+    index=get('https://www.infolink-group.com/sitemap.xml').text
+    urls=re.findall(r'<loc>(https://www\.infolink-group\.com/energy-article/cn/pv-spot-price-20\d{6})</loc>',index)
+    def parse(url,title):
+        soup=soup_at(url)
+        text=''.join(soup.get_text('|',strip=True).split())
+        if '更新日期' not in text:
+            raise LookupError('Missing review')
+        silicon_review(data,text,url)
+        mark(data,url)
+    crawl(data,dict.fromkeys(sorted(set(urls),reverse=True)[:3]),parse)
 
 
 def research(data,title,url,s):
     day=date.fromisoformat(re.search(r'20\d\d-\d\d-\d\d',title)[0])
+    if '农林牧渔' in title:
+        # Accept only explicitly dated national totals, never sample herd sizes.
+        put=writer(data,'公开统计及研报',url,day)
+        for m in re.finditer(r'(?<!\d)(?:20)?(\d\d)(?:Q([1-4])|年(\d{1,2})月)末，?全国(?:生猪存栏\d+万头[^。]{0,38}。)?能繁母猪存栏量?为?(\d{4})万头',s):
+            month=int(m[2])*3 if m[2] else int(m[3])
+            if not 1<=month<=12 or not 2000<int(m[4])<6000 or re.search('预计|预测|推算',s[max(0,m.start()-14):m.start()]):
+                continue
+            put('P02','全国能繁母猪存栏（官方披露）','万头',month_end(2000+int(m[1]),month),m[4],'月',title[:76])
     if '华安证券' in title:
         put=writer(data,'华安证券',url,day)
         for group,field in [('T01','每吨毛利'),('T02','月度企业库存天数'),('T03','价格')]:
@@ -304,6 +433,14 @@ def prices(data,today):
 
 def refresh(data, sector, backfill, run):
     today=datetime.now(TZ).date()
+    for name,(code,*_) in OUTPUT_TABLES.items():
+        if sector in (None,name):
+            run(name+'月产量',lambda:production(data,name,soup_at('https://s.askci.com/data/industry/'+code+'/'),today))
+    if sector in (None,'原奶'):
+        run('河南省奶业协会',lambda:dairy_index(data,'https://www.hnnyxh.com/index/lists/id/25.htm','生鲜乳平均价格'))
+        run('集贸市场转载',lambda:dairy_index(data,'https://www.jbzyw.com/lists/204','畜产品和饲料集贸市场价格'))
+    if sector in (None,'光伏'):
+        run('InfoLink',lambda:infolink(data))
     if sector in (None,'纯碱','浮法玻璃','光伏','生猪'):
         run('东亚期货',lambda:ea_reports(data,sector,14 if backfill else 4))
     if sector in (None,'浮法玻璃','造纸','光伏','水泥'):
@@ -315,7 +452,8 @@ def refresh(data, sector, backfill, run):
     for name,q,org in [('造纸','轻工制造行业','华安证券'),('白酒','食品饮料行业周报','申银万国'),
                        ('原奶','食品饮料行业周报','中银国际证券'),
                        ('原奶','奶牛','华泰证券'),('原奶','食品饮料行业周报','中信建投'),
-                       ('生猪','农林牧渔周报','天风证券'),('生猪','农林牧渔行业周报','开源证券')]:
+                       ('生猪','农林牧渔周报','天风证券'),('生猪','农林牧渔行业周报','开源证券'),
+                       ('生猪','农林牧渔行业周报','华源证券')]:
         if sector in (None,name):
             run(org,lambda:sina(data,q,org))
     for name,q in [('光伏','光伏组件产能利用率'),('生猪','自繁自养利润')]:
