@@ -18,6 +18,6 @@ document.getElementById('chart').addEventListener('pointerup',event=>{
   setHover(nearest.code);selectCompany(stock);
   let preview=document.getElementById('touchInfo');
   if(!preview){preview=document.createElement('p');preview.id='touchInfo';preview.setAttribute('role','status');document.getElementById('plot').after(preview);}
-  preview.textContent=`${stock.name} ${stock.code} · ${point.yr}年 ${metricName()} ${valueText(point.v)} · 总市值 ${cap(stock)}。主营业务与完整年报见下方公司档案。`;
+  preview.textContent=`${stock.name} ${stock.code} · ${periodText(point.yr)} ${metricName()} ${valueText(point.v)} · 总市值 ${cap(stock)}。主营业务与财报见下方公司档案。`;
  }else{state.pinned=null;setHover(null);draw();document.getElementById('touchInfo')?.remove();}
 });

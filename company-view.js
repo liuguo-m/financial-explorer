@@ -23,7 +23,7 @@ function setCompanyMode(on){
  $('industryView').setAttribute('aria-pressed',String(!on));$('singleView').setAttribute('aria-pressed',String(on));if(!on)draw();else requestAnimationFrame(()=>document.querySelectorAll('.company-chart-scroll').forEach(e=>e.scrollLeft=e.scrollWidth));
 }
 $('industryView').onclick=()=>setCompanyMode(false);
-$('singleView').onclick=()=>{setCompanyMode(true);if(!companyView.code)moveCompany(1);};
+$('singleView').onclick=()=>{setCompanyMode(true);if(!companyView.code)moveCompany(1);else syncCompanyView();};
 $('prevCompany').onclick=()=>moveCompany(-1);
 $('nextCompany').onclick=()=>moveCompany(1);
 function syncCompanyView(){
@@ -51,7 +51,7 @@ function miniChart(values,label,unitName,dateMode=false){
  let lo=Math.min(0,...points.map(v=>v[1])),hi=Math.max(0,...points.map(v=>v[1]));if(lo===hi)hi=lo+1;
  const labels=points.map(([,v])=>fmt(v,dateMode===true?4:2));
  // Adjacent labels alternate above/below; only every second label shares a row.
- const spacing=Math.max(25,...labels.map(s=>(s.length*6.5+12)/2));
+ const spacing=Math.max(!dateMode&&quarterMode?39:25,...labels.map(s=>(s.length*6.5+12)/2));
  const times=points.map(p=>tx(p[0])),gaps=times.slice(1).map((t,i)=>t-times[i]).filter(g=>g>0);
  const span=Math.max(370,gaps.length?(maxX-minX)/Math.min(...gaps)*spacing:370),right=62+span,width=right+55;
  svg.setAttribute('viewBox',`0 0 ${width} 210`);svg.style.minWidth=Math.round(width*.85)+'px';
@@ -61,10 +61,10 @@ function miniChart(values,label,unitName,dateMode=false){
  element('text',{x:62,y:13,'font-size':11,fill:'#63778a'},unitName+' · 线性轴');
  let previous=null;
  for(const [t,v] of points){const adjacent=dateMode==='quarter'?positions.get(t)===positions.get(previous?.[0])+1:dateMode||t===previous?.[0]+1;if(previous&&adjacent)element('line',{x1:x(previous[0]),x2:x(t),y1:y(previous[1]),y2:y(v),stroke:'#2875aa','stroke-width':2});
-  const dot=element('circle',{cx:x(t),cy:y(v),r:3,fill:'#2875aa'});const title=document.createElementNS(ns,'title');title.textContent=t+'：'+fmt(v,4)+unitName;dot.append(title);previous=[t,v];}
+  const dot=element('circle',{cx:x(t),cy:y(v),r:3,fill:'#2875aa'});const title=document.createElementNS(ns,'title');title.textContent=(dateMode?t:periodText(t))+'：'+fmt(v,4)+unitName;dot.append(title);previous=[t,v];}
  points.forEach(([t,v],i)=>{
   element('text',{class:'point-value',x:x(t),y:y(v)+(i%2?18:-11),'text-anchor':'middle','font-size':11,'font-weight':600,fill:'#174b70',stroke:'white','stroke-width':3,'paint-order':'stroke'},labels[i]);
-  const period=points[i][2];const tickLabel=dateMode==='quarter'?(period==='最新'?'最新':String(t).slice(2,4)+'Q'+Math.ceil(Number(String(period||t).slice(5,7))/3)):dateMode?String(t).slice(0,4):String(t);
+  const period=points[i][2];const tickLabel=dateMode==='quarter'?(period==='最新'?'最新':String(t).slice(2,4)+'Q'+Math.ceil(Number(String(period||t).slice(5,7))/3)):dateMode?String(t).slice(0,4):periodText(t);
   const tick=element('text',{x:x(t),y:201,'text-anchor':'middle','font-size':9,fill:'#63778a'},tickLabel);
   if(dateMode){const title=document.createElementNS(ns,'title');title.textContent=t;tick.append(title);}
  });
@@ -105,22 +105,23 @@ async function showCompanyDashboard(stock){
   label.append(input,document.createTextNode(meta.name));controls.append(label);
  }
  const chosen=Object.keys(state.catalog.metrics).filter(key=>companyView.metrics.has(key));
- const results=await Promise.all(chosen.map(async key=>{try{return {key,data:await api('/api/stock',{code:stock.code,metric:key})};}catch(e){return {key,error:e.message};}}));
+ const results=await Promise.all(chosen.map(async key=>{try{return {key,data:await financialApi('/api/stock',{code:stock.code,metric:key})};}catch(e){return {key,error:e.message};}}));
  if(epoch!==companyView.epoch)return;
  box.replaceChildren(controls);
- box.append(companyElement('p','数值标签上下交错，长历史可左右滑动。各指标独立纵轴，金额单位为亿元；年报缺失断线，原值及缺失原因见下表。','muted'));
+ box.append(companyElement('p','数值标签上下交错，长历史可左右滑动。各指标独立纵轴，金额单位为亿元；报告期缺失断线，原值及缺失原因见下表。','muted'));
  const grid=companyElement('div',undefined,'company-grid'),allYears=new Set();
  for(const result of results){const meta=state.catalog.metrics[result.key],card=companyElement('section',undefined,'company-metric-card');card.append(companyElement('h4',meta.name));
   if(result.error){card.append(companyElement('p','读取失败：'+result.error));}else{
    card.append(miniChart(result.data.values,meta.name,meta.unit));
+   if(result.data.differences?.length)card.append(companyElement('p','※ '+result.data.differences.join('、')+' 年四季合计与原年报不同，两个版本分别保留。'));
    for(const [year] of result.data.values)allYears.add(year);for(const year of Object.keys(result.data.notes||{}))allYears.add(+year);
   }card.append(companyElement('p',meta.note,'muted'));grid.append(card);
  }
  box.append(grid);
- if(chosen.length){const details=companyElement('details');details.append(companyElement('summary','查看同一股票各年指标数值'));details.open=true;
+ if(chosen.length){const details=companyElement('details');details.append(companyElement('summary','查看同一股票各期指标数值'));details.open=true;
   const maps=results.map(r=>new Map(r.data?.values||[]));
-  details.append(companyTable(['报告年度',...results.map(r=>state.catalog.metrics[r.key].name+'（'+state.catalog.metrics[r.key].unit+'）')],
-   [...allYears].sort((a,b)=>b-a).map(year=>[year,...results.map((r,i)=>r.error?'读取失败':maps[i].has(year)?fmt(maps[i].get(year),2):(r.data.notes?.[year]||'暂无'))])));box.append(details);
+  details.append(companyTable([quarterMode?'报告季度':'报告年度',...results.map(r=>state.catalog.metrics[r.key].name+'（'+state.catalog.metrics[r.key].unit+'）')],
+   [...allYears].sort((a,b)=>b-a).map(year=>[periodText(year),...results.map((r,i)=>r.error?'读取失败':maps[i].has(year)?fmt(maps[i].get(year),2)+(r.data.differences?.includes(Math.floor(year/4))?" ※":""):(r.data.notes?.[year]||'暂无'))])));box.append(details);
  }else box.append(companyElement('p','请勾选要对比的指标。'));
 }
 async function showCompanyShares(stock){
