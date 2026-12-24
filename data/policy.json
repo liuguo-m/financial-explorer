@@ -1,19 +1,19 @@
 {
-  "checked": "2026-12-24T19:33+08:00",
-  "last_ok": "2026-12-24T19:33+08:00",
+  "checked": "2026-12-25T01:29+08:00",
+  "last_ok": "2026-12-25T01:29+08:00",
   "feeds": {
-    "彭博经济": 20,
+    "彭博经济": 15,
     "金融时报中国": 25,
     "南华早报": 50,
     "早报中国": 24,
     "早报财经": 24,
-    "增长目标": 12,
+    "增长目标": 13,
     "央行预期": 12,
     "楼市政策": "无可识别条目",
     "财政预期": 3,
     "早报检索": 100,
-    "中文财政": 30,
-    "中文货币": 47,
+    "中文财政": 28,
+    "中文货币": 45,
     "中文内需": 11,
     "路透社检索": 100,
     "彭博社检索": 100,
@@ -50,6 +50,16 @@
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1nMzBTQnNFMDFJU0ZlWmFtV2FiQTItVWNzWkFyN3RKMVJXd3V6MEx4ZGFKbEU5dHpGNXZhOHRHZlhrUXNfR3hZcFhxU1JKY0g5?oc=5",
       "via": true,
       "note": "",
+      "kind": "媒体前瞻"
+    },
+    {
+      "day": "2026-12-11",
+      "title": "Plan sets 6.5% GDP growth target for belt along southern China’s Pinglu Canal",
+      "topic": "增长目标",
+      "media": "南华早报",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeERNVjRqUjBEQVdKQlJoMWdtakRTdVdFemhMcjBVeDF3ZjZyalk3ejhzRXhOeEJoRjFjdmhaNXhIa2N5bGF0NlhNQU42b2JVVDNHLUI4dU8wMXI3VjY2c2VqUFNadS1aMlhxVGZ2ZFNyVFMxdnZ4b3JaSUN6TEZQeGtrSzBhYjdVSTBDdmlGdzZNWGdJWUdZSnRyRDN1VDJWSjlWZ3NfMFhMM3Z1aDJ1UzdxbE9waWUtcWZma25iV0plald4aUE0V2E0SDdJTnAtdXJ1aNIB1AFBVV95cUxNZW9EczZ4RHZtZ1lZdm5KQVFWLVRTSmctZzk1ZGpleUstLXRtREE5VTAwa1lBbnl3M25VSUdTeXdybl9PblNvZEJUWjRaZ0FLQnFmcXo2UDhfLXZZOGRFSi03UW92TnkxT3FhSkY1d1YwV3c2eFExV09PZDBfT2lxNGtLWFI1SHVNLTNtbDBfdTlVeWlOblBUMVBsd1NCOWY5cXg3dWVnNTB3bktDRDdpUEM3TzZ4eTJDODJVb0RQYnYycW1rVzZKR2dpU1lhNkdGaE82dg?oc=5",
+      "via": true,
+      "note": "中国政策前瞻 · 经济增长目标",
       "kind": "媒体前瞻"
     },
     {
