@@ -60,7 +60,7 @@ function miniChart(values,label,unitName,dateMode=false){
  for(const v of [lo,(lo+hi)/2,hi]){element('line',{x1:62,x2:right,y1:y(v),y2:y(v),stroke:'#e0e8ee'});element('text',{x:57,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#63778a'},fmt(v,2));}
  element('text',{x:62,y:13,'font-size':11,fill:'#63778a'},unitName+' · 线性轴');
  let previous=null;
- for(const [t,v] of points){const adjacent=dateMode==='quarter'?positions.get(t)===positions.get(previous?.[0])+1:dateMode||t===previous?.[0]+1;if(previous&&adjacent)element('line',{x1:x(previous[0]),x2:x(t),y1:y(previous[1]),y2:y(v),stroke:'#2875aa','stroke-width':2});
+ for(const [t,v] of points){const adjacent=dateMode==='quarter'?positions.get(t)===positions.get(previous?.[0])+1:dateMode||t===previous?.[0]+reportStep();if(previous&&adjacent)element('line',{x1:x(previous[0]),x2:x(t),y1:y(previous[1]),y2:y(v),stroke:'#2875aa','stroke-width':2});
   const dot=element('circle',{cx:x(t),cy:y(v),r:3,fill:'#2875aa'});const title=document.createElementNS(ns,'title');title.textContent=(dateMode?t:periodText(t))+'：'+fmt(v,4)+unitName;dot.append(title);previous=[t,v];}
  points.forEach(([t,v],i)=>{
   element('text',{class:'point-value',x:x(t),y:y(v)+(i%2?18:-11),'text-anchor':'middle','font-size':11,'font-weight':600,fill:'#174b70',stroke:'white','stroke-width':3,'paint-order':'stroke'},labels[i]);
@@ -79,8 +79,9 @@ async function showCompanyMarket(stock){
   if(!marketRequest)marketRequest=fetch(new URL('data/market_quarterly.json',document.baseURI)).then(r=>{if(!r.ok)throw Error('季度估值数据暂不可用');return r.json();}).catch(e=>{marketRequest=null;throw e;});
   const data=await marketRequest;if(companyView.code!==code)return;
   box.replaceChildren(companyElement('h3','季度末与最新交易日 · 估值、市值、股息率'));
-  const rows=data.stocks[code]||[];
-  box.append(companyElement('p',`该股最新观测日 ${rows.at(-1)?.[1]||'暂无'} ｜ 全市场数据截至 ${data.as_of} ｜ 快照生成 ${data.updated_at}`,'muted'),companyElement('p',data.note,'muted'));
+  const rows=(data.stocks[code]||[]).filter(r=>!reportQuarter()||Math.ceil(Number(r[0].slice(5,7))/3)===reportQuarter());
+  if(reportQuarter())box.querySelector('h3').textContent='历年 Q'+reportQuarter()+' 季末 · 估值、市值、股息率';
+  box.append(companyElement('p',`所选范围最新观测日 ${rows.at(-1)?.[1]||'暂无'} ｜ 全市场数据截至 ${data.as_of} ｜ 快照生成 ${data.updated_at}`,'muted'),companyElement('p',data.note,'muted'));
   const metrics=[[2,'PE（TTM）','倍'],[3,'PB','倍'],[4,'分红率 · 股息率估算','%'],[5,'总市值','亿元']];
   const controls=companyElement('div',undefined,'company-metrics');
   for(const [column,name] of metrics){const label=companyElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=companyView.marketMetrics.has(column);
