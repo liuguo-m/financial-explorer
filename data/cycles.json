@@ -2,169 +2,169 @@
  "checks": {
   "000568": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "000858": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:11+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:11+08:00"
   },
   "002304": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "600519": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:11+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:11+08:00"
   },
   "600809": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "603369": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "C-A": {
-   "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "added": 3,
+   "checked": "2026-12-26T01:11+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:11+08:00"
   },
   "D-B": {
-   "added": 2,
-   "checked": "2026-12-25T01:10+08:00",
+   "added": 0,
+   "checked": "2026-12-26T01:11+08:00",
    "error": null,
-   "ok": "2026-12-25T01:10+08:00"
+   "ok": "2026-12-26T01:11+08:00"
   },
   "InfoLink": {
    "added": 0,
-   "checked": "2026-12-25T01:12+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:12+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "S-D": {
-   "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "added": 13,
+   "checked": "2026-12-26T01:11+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:11+08:00"
   },
   "东亚期货": {
-   "added": 0,
-   "checked": "2026-12-25T01:12+08:00",
+   "added": 1,
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:12+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "中信建投": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
-   "error": null,
+   "checked": "2026-12-26T01:14+08:00",
+   "error": "ReadTimeout",
    "ok": "2026-12-25T01:13+08:00"
   },
   "中银国际证券": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "光伏月产量": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "光伏组件产能利用率": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "华安证券": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "华泰证券": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "华源证券": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "国信证券": {
    "added": 0,
-   "checked": "2026-12-25T10:51+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": "LookupError",
    "ok": "2026-12-24T01:40+08:00"
   },
   "国家统计局": {
    "added": 0,
-   "checked": "2026-12-25T01:12+08:00",
+   "checked": "2026-12-26T01:13+08:00",
    "error": null,
-   "ok": "2026-12-25T01:12+08:00"
+   "ok": "2026-12-26T01:13+08:00"
   },
   "天风证券": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "开源证券": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "河南省奶业协会": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": "HTTPError"
   },
   "申银万国": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "纯碱月产量": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
+   "checked": "2026-12-26T01:12+08:00",
    "error": null,
-   "ok": "2026-12-25T01:11+08:00"
+   "ok": "2026-12-26T01:12+08:00"
   },
   "自繁自养利润": {
    "added": 0,
-   "checked": "2026-12-25T01:13+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:13+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "长江期货": {
    "added": 0,
-   "checked": "2026-12-25T01:12+08:00",
+   "checked": "2026-12-26T01:14+08:00",
    "error": null,
-   "ok": "2026-12-25T01:12+08:00"
+   "ok": "2026-12-26T01:14+08:00"
   },
   "集贸市场转载": {
    "added": 0,
-   "checked": "2026-12-25T01:11+08:00",
-   "error": null,
+   "checked": "2026-12-26T01:12+08:00",
+   "error": "ConnectionError",
    "ok": "2026-12-25T01:11+08:00"
   }
  },
@@ -612,13 +612,15 @@
   "https://www.eafutures.com/preview?id=8477&cid=41",
   "https://www.eafutures.com/preview?id=8424&cid=41",
   "https://www.eafutures.com/preview?id=8423&cid=41",
-  "https://jinguxun.com/article/news/11291698"
+  "https://jinguxun.com/article/news/11291698",
+  "https://www.eafutures.com/preview?id=12258&cid=41"
  ],
  "processed": [
   "https://www.100njz.com/a/26121813/981098DF95725DA3.html",
   "https://xmsyj.moa.gov.cn/jcyj/202612/t20261216_6490325.htm",
   "https://xmsyj.moa.gov.cn/jcyj/202612/t20261223_6490579.htm",
-  "https://xmsyj.moa.gov.cn/jcyj/202612/t20261208_6490087.htm"
+  "https://xmsyj.moa.gov.cn/jcyj/202612/t20261208_6490087.htm",
+  "https://www.100njz.com/a/26122515/882AA31A3B6C1EB7.html"
  ],
  "series": {
   "A01 中泰周报 · 国内纯碱周产量": {
@@ -4624,6 +4626,11 @@
      "note": "周报发布日，运转率受季节性错峰影响",
      "url": "https://www.100njz.com/a/26121813/981098DF95725DA3.html",
      "value": 215.75
+    },
+    "2026-12-25": {
+     "note": "周报发布日，运转率受季节性错峰影响",
+     "url": "https://www.100njz.com/a/26122515/882AA31A3B6C1EB7.html",
+     "value": 209.5
     }
    },
    "source": "百年建筑",
@@ -4656,6 +4663,11 @@
      "note": "周报发布日，运转率受季节性错峰影响",
      "url": "https://www.100njz.com/a/26121813/981098DF95725DA3.html",
      "value": 33.26
+    },
+    "2026-12-25": {
+     "note": "周报发布日，运转率受季节性错峰影响",
+     "url": "https://www.100njz.com/a/26122515/882AA31A3B6C1EB7.html",
+     "value": 31.76
     }
    },
    "source": "百年建筑",
@@ -4688,6 +4700,11 @@
      "note": "周报发布日，运转率受季节性错峰影响",
      "url": "https://www.100njz.com/a/26121813/981098DF95725DA3.html",
      "value": 342.9
+    },
+    "2026-12-25": {
+     "note": "周报发布日，运转率受季节性错峰影响",
+     "url": "https://www.100njz.com/a/26122515/882AA31A3B6C1EB7.html",
+     "value": 341.44
     }
    },
    "source": "百年建筑",
@@ -12324,6 +12341,11 @@
      "note": "按周报标记日",
      "url": "https://www.eafutures.com/preview?id=12203&cid=41",
      "value": -307.3
+    },
+    "2026-12-25": {
+     "note": "按周报标记日",
+     "url": "https://www.eafutures.com/preview?id=12258&cid=41",
+     "value": -297.79
     }
    },
    "source": "东亚期货",
@@ -13157,6 +13179,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.7
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.7
     }
    },
    "source": "集邦新能源",
@@ -13166,6 +13193,11 @@
    "freq": "周",
    "rows": {
     "2026-12-16": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.7
+    },
+    "2026-12-23": {
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.7
@@ -13181,6 +13213,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.275
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.26
     }
    },
    "source": "集邦新能源",
@@ -13193,6 +13230,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.28
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.26
     }
    },
    "source": "集邦新能源",
@@ -13205,6 +13247,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.27
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.25
     }
    },
    "source": "集邦新能源",
@@ -13217,6 +13264,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.82
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.8
     }
    },
    "source": "集邦新能源",
@@ -13229,6 +13281,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.9
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.88
     }
    },
    "source": "集邦新能源",
@@ -13241,6 +13298,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 1.02
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 1.02
     }
    },
    "source": "集邦新能源",
@@ -13250,6 +13312,11 @@
    "freq": "周",
    "rows": {
     "2026-12-16": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 33.5
+    },
+    "2026-12-23": {
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 33.5
@@ -13331,6 +13398,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 32.5
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 32.5
     }
    },
    "source": "集邦新能源",
@@ -13343,6 +13415,11 @@
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 31.0
+    },
+    "2026-12-23": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 31.0
     }
    },
    "source": "集邦新能源",
@@ -13352,6 +13429,11 @@
    "freq": "周",
    "rows": {
     "2026-12-16": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.72
+    },
+    "2026-12-23": {
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.72
@@ -14203,6 +14285,11 @@
    "freq": "周",
    "rows": {
     "2026-12-16": {
+     "note": "人民币均价，按表格更新日",
+     "url": "https://www.energytrend.cn/solar-price.html",
+     "value": 0.7
+    },
+    "2026-12-23": {
      "note": "人民币均价，按表格更新日",
      "url": "https://www.energytrend.cn/solar-price.html",
      "value": 0.7
