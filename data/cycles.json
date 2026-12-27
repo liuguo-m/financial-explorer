@@ -109,10 +109,10 @@
    "ok": "2026-12-26T01:14+08:00"
   },
   "国信证券": {
-   "added": 0,
-   "checked": "2026-12-27T10:06+08:00",
-   "error": "LookupError",
-   "ok": "2026-12-24T01:40+08:00"
+   "added": 2,
+   "checked": "2026-12-28T01:10+08:00",
+   "error": null,
+   "ok": "2026-12-28T01:10+08:00"
   },
   "国家统计局": {
    "added": 0,
@@ -613,7 +613,8 @@
   "https://www.eafutures.com/preview?id=8424&cid=41",
   "https://www.eafutures.com/preview?id=8423&cid=41",
   "https://jinguxun.com/article/news/11291698",
-  "https://www.eafutures.com/preview?id=12258&cid=41"
+  "https://www.eafutures.com/preview?id=12258&cid=41",
+  "https://jinguxun.com/article/news/11316990"
  ],
  "processed": [
   "https://www.100njz.com/a/26121813/981098DF95725DA3.html",
@@ -8875,6 +8876,11 @@
      "note": "报告日近似报价",
      "url": "https://jinguxun.com/article/news/11291698",
      "value": 3.7
+    },
+    "2026-12-27": {
+     "note": "报告日近似报价",
+     "url": "https://jinguxun.com/article/news/11316990",
+     "value": 3.7
     }
    },
    "source": "国信证券",
@@ -11836,6 +11842,11 @@
      "note": "国信证券转述钢联样本",
      "url": "https://jinguxun.com/article/news/11291698",
      "value": -230.46
+    },
+    "2026-12-25": {
+     "note": "国信证券转述钢联样本",
+     "url": "https://jinguxun.com/article/news/11316990",
+     "value": -219.37
     }
    },
    "source": "钢联",
